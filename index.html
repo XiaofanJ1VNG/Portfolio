@@ -312,6 +312,7 @@ body.theme-neutral{background:#FFF6F0;color:#111111}
   <img alt="">
   <p class="lightbox-credit" hidden></p>
 </dialog>
+<script src="content/now-data.js"></script>
 <script>
 // Content is maintained in dist/content/*.json. See README.md for each file's purpose.
 let projects=[], publications=[], shows=[], cvSections=[];
@@ -340,8 +341,9 @@ async function loadContent(){
   throughline=home.throughline;
   portraitRed=home.portraitRed;
   portraitNeutral=home.portraitNeutral;
-  upToData=upTo;
-  nowItems=upTo.nowItems;
+  const selection=PortfolioNow.select(upTo,shows,projects);
+  upToData={...upTo,nowHeading:selection.heading};
+  nowItems=selection.items;
   document.querySelector('.brand').textContent=home.name;
   document.querySelector('.current').innerHTML='<span class="current-label">'+upTo.currentlyHeading+'</span>'+upTo.positions.map(position=>position.before+'<a href="'+position.url+'" target="_blank" rel="noopener noreferrer">'+position.name+'</a>').join('<br>');
   document.querySelector('.sidebar-bottom .instagram').href=upTo.contact.instagram;
