@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,5 +25,5 @@ jobs:
       - run: node --test _content-manager/test.cjs
       - name: Install browser-test dependency (CI only)
         run: npm install --no-save --no-package-lock playwright@1.51.1
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install chromium
       - run: node _content-manager/browser-smoke.cjs

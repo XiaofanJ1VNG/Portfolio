@@ -72,9 +72,11 @@ class Staging{
    if(!Buffer.isBuffer(bytes)||bytes.length>MAX_MEDIA||!bytes.length)throw Error('Media exceeds limit or is empty');
    const ext=name.split('.').pop().toLowerCase(),stem=name.slice(0,name.lastIndexOf('.')).normalize('NFKD').replace(/[^A-Za-z0-9_-]+/g,'-').slice(0,80)||'upload';
    if(!MEDIA_EXT.has(ext)||!inspectSignature(bytes,ext))throw Error('Invalid or unsupported media bytes');
+   const type=['mp4','mov','m4v','webm'].includes(ext)?'video':['mp3','wav','m4a','ogg'].includes(ext)?'audio':'image';
+   if(slot==='audio'?type!=='audio':slot==='gallery'?type==='audio':type!=='image')throw Error('Media type does not match the upload destination');
    const rel='images/portfolio-cms/'+key+'/'+slug+'/'+slot+'/'+stem+'-'+crypto.randomBytes(4).toString('hex')+'.'+ext;
    const tmp=path.join(this.dir,crypto.randomBytes(12).toString('hex'));fs.writeFileSync(tmp,bytes,{flag:'wx'});this.files.set(rel,tmp);
-   const type=['mp4','mov','m4v','webm'].includes(ext)?'video':['mp3','wav','m4a','ogg'].includes(ext)?'audio':'image';return {path:rel,type};
+   return {path:rel,type};
  }
  cleanup(){fs.rmSync(this.dir,{recursive:true,force:true});this.files.clear();}
 }
