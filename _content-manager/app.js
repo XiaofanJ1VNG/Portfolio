@@ -220,7 +220,7 @@ function removeProject(p){if(!confirm('Remove this project from your local conte
 function render(){
  if(!S.data)return;const projects=PROJECTS.includes(S.panel);$('layout').classList.toggle('collaborator-mode',!projects);$('layout').classList.toggle('has-editor',!!S.selected||!projects);$('library-title').textContent=LABELS[S.panel];renderLibrary();const edit=$('editor');edit.replaceChildren();
  if(projects){if(S.selected)edit.append(node('div',{class:'editor-header'},[node('div',{},[node('p',{class:'eyebrow',text:LABELS[S.panel]}),node('h2',{id:'record-heading',text:S.selected.title||'Untitled'})]),button('Remove project',()=>removeProject(S.selected),'danger')]),projectEditor(S.selected));else edit.append(node('div',{class:'empty-state'},[node('h2',{text:'Select a project'}),node('p',{text:'Open a card to edit its content, or create a new project.'})]));}
- else edit.append(node('div',{class:'editor-header'},[node('div',{},[node('p',{class:'eyebrow',text:'PORTFOLIO'}),node('h2',{text:LABELS[S.panel]})])]),sectionEditor(S.panel));setBusy(S.busy);
+ else edit.append(node('div',{class:'editor-header'},[node('div',{},[node('p',{class:'eyebrow',text:'PORTFOLIO'}),node('h2',{text:LABELS[S.panel]})])]),...[sectionEditor(S.panel)].flat(Infinity).filter(Boolean));setBusy(S.busy);
 }
 function rerender(){render();}
 function deleteArray(array,index){array.splice(index,1);dirty();rerender();}

@@ -25,5 +25,9 @@ jobs:
       - run: node --test _content-manager/test.cjs
       - name: Install browser-test dependency (CI only)
         run: npm install --no-save --no-package-lock playwright@1.51.1
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: portfolio-playwright-1.51.1-ubuntu24
       - run: npx playwright install chromium
       - run: node _content-manager/browser-smoke.cjs
