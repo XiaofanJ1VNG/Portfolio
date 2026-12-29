@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const lib=require('./lib.cjs'),{createServer}=require('./server.cjs'),now=require('../content/now-data.js');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jT1sAAAAASUVORK5CYII=','base64');
 const clone=v=>JSON.parse(JSON.stringify(v)),request=state=>({revision:state.revision,data:clone(state.data),deleted:[]});
-function fixture(t){const dir=fs.mkdtempSync(path.join(os.tmpdir(),'portfolio-fixture-'));for(const p of [...Object.values(lib.FILES),'index.html','music.html','content/now-data.js','_content-manager/index.html','_content-manager/app.js','_content-manager/styles.css']){const out=path.join(dir,p);fs.mkdirSync(path.dirname(out),{recursive:true});fs.copyFileSync(path.join(root,p),out);}t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));return dir;}
+function fixture(t){const dir=fs.mkdtempSync(path.join(os.tmpdir(),'portfolio-fixture-'));for(const p of [...Object.values(lib.FILES),'index.html','music.html','content/now-data.js','content/rich-content.js','_content-manager/index.html','_content-manager/app.js','_content-manager/styles.css']){const out=path.join(dir,p);fs.mkdirSync(path.dirname(out),{recursive:true});fs.copyFileSync(path.join(root,p),out);}t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));return dir;}
 function stage(t,dir){const s=new lib.Staging(dir);t.after(()=>s.cleanup());return s;}
 test('existing data and all referenced asset paths validate without rewriting authored content',t=>{
  const state=lib.readState(root);assert.doesNotThrow(()=>lib.validate(state.data));
@@ -84,4 +84,14 @@ test('legacy tags remain intact until deliberately edited; explicit empty and re
  const replacement=request(cleared.state),changed=replacement.data.curation.find(p=>p.slug===legacy.slug);changed.tags=['New Tag'];const result=lib.save(dir,replacement,s);assert.deepEqual(result.state.data.curation.find(p=>p.slug===legacy.slug).tags,['New Tag']);
  const fallback=now.select({...before.data.now,nowItems:[],evergreenItems:[]},[],[{...legacy,tags:['New Tag'],tag:'Stale'}],new Date('2035-01-01'));assert.equal(fallback.items[0].tag,'New Tag');
  const source=read('_content-manager/app.js');assert.doesNotMatch(source,/Primary \/ legacy tag/);assert.match(source,/const tags=selectedTags\(record\)/);
+});
+
+test('structured project body preserves legacy descriptions, supports inline media staging and roundtrips rich text',t=>{
+ const rich=require('../content/rich-content.js'),dir=fixture(t),s=stage(t,dir),before=lib.readState(dir),req=request(before),p=req.data.curation[0],old=p.introduction;
+ assert.deepEqual(rich.legacyBlocks(p),[{type:'paragraph',html:old||p.description}]);assert.equal(p.body,undefined);
+ const photo=s.add({key:'curation',slug:p.slug,slot:'body',name:'photo.png',bytes:png});
+ p.body=[{type:'heading1',text:'Heading 1'},{type:'heading2',text:'Heading 2'},{type:'paragraph',runs:[{text:'Safe < text',bold:true},{text:' link',link:'https://example.com'}]},{type:'quote',text:'Quote'},{type:'image',src:photo.path,caption:'Image caption'},{type:'video',src:'images/adrift/gallery/012.mp4',caption:'Video caption'}];
+ const saved=lib.save(dir,req,s),updated=saved.state.data.curation[0];assert.deepEqual(updated.body,p.body);assert.equal(updated.introduction,old);assert.ok(fs.existsSync(path.join(dir,photo.path)));assert.deepEqual(rich.legacyBlocks({...updated,body:[]}),[]);
+ const invalid=request(saved.state);invalid.data.curation[0].body[2].runs[1].link='javascript:alert(1)';assert.throws(()=>lib.plan(dir,invalid,s),/invalid link/);
+ const invalidMedia=request(saved.state);invalidMedia.data.curation[0].body[4].src='images/../private.png';assert.throws(()=>lib.plan(dir,invalidMedia,s),/Unsafe path/);
 });

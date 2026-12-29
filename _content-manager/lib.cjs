@@ -9,7 +9,7 @@ function safePath(root,relative){safeRelative(relative);const base=fs.realpathSy
 function readState(root){const data={},digest=crypto.createHash('sha256');for(const [key,relative]of Object.entries(FILES)){const bytes=fs.readFileSync(safePath(root,relative),'utf8');digest.update(relative+'\0'+bytes+'\0');data[key]=JSON.parse(bytes);}return {data,revision:digest.digest('hex')};}
 const markup=/^<\/?(?:p|br|strong|b|em|i|u|s|ul|ol|li|blockquote|h2|h3)\s*\/?>$/i;
 function checkString(value,label){if(typeof value!=='string')return;for(const m of value.matchAll(/<[^>]*>|</g)){if(!markup.test(m[0]))throw Error(label+': unsafe or unsupported HTML. Use the formatting toolbar.');}}
-function walkStrings(value,label){if(typeof value==='string')checkString(value,label);else if(value&&typeof value==='object')for(const [k,v]of Object.entries(value))walkStrings(v,label+'.'+k);}
+function walkStrings(value,label){if(typeof value==='string')checkString(value,label);else if(value&&typeof value==='object')for(const [k,v]of Object.entries(value))if(k!=='body')walkStrings(v,label+'.'+k);}
 function safeURL(v,{allowEmpty=true}={}){
  if(v==null||v==='')return allowEmpty;
  if(typeof v!=='string'||/["<>\x00-\x1f]/.test(v))return false;
@@ -29,6 +29,23 @@ function attr(v,label){if(v!=null&&(typeof v!=='string'||/["<>\x00-\x1f]/.test(v
 function array(v,label){if(!Array.isArray(v))throw Error(label+': expected an array');return v;}
 function object(v,label){if(!v||typeof v!=='object'||Array.isArray(v))throw Error(label+': expected an object');return v;}
 function required(v,label){if(typeof v!=='string'||!v.trim())throw Error(label+': required');}
+function richRuns(runs,label){if(runs===undefined)return;for(const run of array(runs,label+' runs')){object(run,label+' run');if(typeof run.text!=='string')throw Error(label+': rich text must be text');if(run.link!==undefined)checkURL(run.link,label+' link',{allowEmpty:false});}}
+function validateBody(body,label){
+ if(body===undefined)return;
+ for(const block of array(body,label+' body')){
+   object(block,label+' block');required(block.type,label+' block type');
+   richRuns(block.runs,label);
+   if(block.text!==undefined&&typeof block.text!=='string')throw Error(label+': body text must be text');
+   if(block.html!==undefined){if(typeof block.html!=='string')throw Error(label+': invalid legacy HTML');checkString(block.html,label);}
+   if(block.type==='list'){for(const item of array(block.items,label+' list')){if(Array.isArray(item))richRuns(item,label);else if(typeof item!=='string')throw Error(label+': invalid list item');}}
+   if(block.type==='image'||block.type==='video'){
+      assetPath(block.src,label+' inline media');assetPath(block.poster,label+' poster');checkURL(block.url,label+' video link');
+      for(const key of ['caption','alt'])if(block[key]!==undefined&&typeof block[key]!=='string')throw Error(label+': invalid '+key);
+      if(block.type==='image'&&!block.src)throw Error(label+': inline image requires a path or URL');
+      if(block.type==='video'&&!block.src&&!block.url)throw Error(label+': inline video requires a path or URL');
+   }
+ }
+}
 function validate(data){
  object(data,'Content');const slugs=new Set();
  for(const key of Object.keys(FILES)){if(!own(data,key))throw Error(key+': missing data file');walkStrings(data[key],key);}
@@ -37,7 +54,7 @@ function validate(data){
    if(p.category!==category)throw Error(p.slug+': category must match its content file');
    required(p.title,p.slug+' title');required(p.year,p.slug+' year');if(p.tags===undefined)required(p.tag,p.slug+' legacy tag');
    if(p.tags!==undefined&&array(p.tags,p.slug+' tags').some(t=>typeof t!=='string'||!t.trim()))throw Error(p.slug+': invalid tags');
-   checkURL(p.url,p.slug+' URL');assetPath(p.image,p.slug+' cover');attr(p.imageAlt,p.slug+' alt text');
+   validateBody(p.body,p.slug);checkURL(p.url,p.slug+' URL');assetPath(p.image,p.slug+' cover');attr(p.imageAlt,p.slug+' alt text');
    if(p.gallery!==undefined)for(const item of array(p.gallery,p.slug+' gallery')){object(item,'Gallery item');if(!item.image&&!item.video)throw Error(p.slug+': gallery item needs image or video');assetPath(item.image,'Gallery image');assetPath(item.video,'Gallery video');assetPath(item.poster,'Video poster');attr(item.imageAlt,'Gallery alt text');}
    if(p.program!==undefined&&array(p.program,'Program').some(x=>typeof x!=='string'))throw Error(p.slug+': invalid program entry');
    if(p.participants!==undefined)for(const group of array(p.participants,'Participant groups')){object(group,'Participant group');required(group.heading,'Participant heading');if(typeof group.names!=='string')throw Error('Participant names must be text');}
@@ -52,7 +69,7 @@ function validate(data){
  for(const [k,url]of Object.entries(object(now.contact,'Contact')))checkURL(url,k,{allowEmpty:false});
  return data;
 }
-function mediaRefs(data){const values=[];for(const key of PROJECTS)for(const p of data[key]){values.push(p.image);for(const item of p.gallery||[])values.push(item.image,item.video,item.poster);}values.push(data.home.portraitRed,data.home.portraitNeutral,data.music.audioFile);return new Set(values.filter(v=>typeof v==='string'&&v&&!/^https?:/i.test(v)));}
+function mediaRefs(data){const values=[];for(const key of PROJECTS)for(const p of data[key]){values.push(p.image);for(const item of p.gallery||[])values.push(item.image,item.video,item.poster);for(const block of p.body||[])if(['image','video'].includes(block.type))values.push(block.src,block.poster);}values.push(data.home.portraitRed,data.home.portraitNeutral,data.music.audioFile);return new Set(values.filter(v=>typeof v==='string'&&v&&!/^https?:/i.test(v)));}
 function inspectSignature(buffer,ext){
  if(['jpg','jpeg'].includes(ext))return buffer[0]===255&&buffer[1]===216&&buffer[2]===255;
  if(ext==='png')return buffer.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]));
@@ -67,13 +84,13 @@ function inspectSignature(buffer,ext){
 class Staging{
  constructor(root){this.root=root;this.dir=fs.mkdtempSync(path.join(os.tmpdir(),'portfolio-upload-'));this.files=new Map();}
  add({key,slug,slot,name,bytes}){
-   if(![...PROJECTS,'home','music'].includes(key)||!slugOK(slug)||!['cover','gallery','portrait','audio','poster'].includes(slot))throw Error('Invalid upload destination');
+   if(![...PROJECTS,'home','music'].includes(key)||!slugOK(slug)||!['cover','gallery','body','portrait','audio','poster'].includes(slot))throw Error('Invalid upload destination');
    if(typeof name!=='string'||/[\\/\x00-\x1f]/.test(name)||name.startsWith('.'))throw Error('Invalid filename');
    if(!Buffer.isBuffer(bytes)||bytes.length>MAX_MEDIA||!bytes.length)throw Error('Media exceeds limit or is empty');
    const ext=name.split('.').pop().toLowerCase(),stem=name.slice(0,name.lastIndexOf('.')).normalize('NFKD').replace(/[^A-Za-z0-9_-]+/g,'-').slice(0,80)||'upload';
    if(!MEDIA_EXT.has(ext)||!inspectSignature(bytes,ext))throw Error('Invalid or unsupported media bytes');
    const type=['mp4','mov','m4v','webm'].includes(ext)?'video':['mp3','wav','m4a','ogg'].includes(ext)?'audio':'image';
-   if(slot==='audio'?type!=='audio':slot==='gallery'?type==='audio':type!=='image')throw Error('Media type does not match the upload destination');
+   if(slot==='audio'?type!=='audio':['gallery','body'].includes(slot)?type==='audio':type!=='image')throw Error('Media type does not match the upload destination');
    const rel='images/portfolio-cms/'+key+'/'+slug+'/'+slot+'/'+stem+'-'+crypto.randomBytes(4).toString('hex')+'.'+ext;
    const tmp=path.join(this.dir,crypto.randomBytes(12).toString('hex'));fs.writeFileSync(tmp,bytes,{flag:'wx'});this.files.set(rel,tmp);
    return {path:rel,type};
