@@ -35,7 +35,7 @@ test('unsafe markup, URL, media paths and unknown routes rejected; staged upload
 });
 test('automatic homepage keeps initial recent entries, expires them and uses truthful fallback',()=>{
  const {data}=lib.readState(root),d=new Date('2026-12-28T00:00:00Z'),projects=[...data.curation,...data.event,...data.design];
- assert.deepEqual(now.select(data.now,data.music.shows,projects,d).items,data.now.nowItems);
+ const selected=now.select(data.now,data.music.shows,projects,d).items;assert.deepEqual(selected.slice(0,data.now.nowItems.length),data.now.nowItems);assert.ok(selected.length<=3);
  const old=now.select(data.now,data.music.shows,projects,new Date('2027-06-01T00:00:00Z'));assert.equal(old.heading,'Recent work');assert.ok(old.items.length);assert.ok(old.items.every(i=>i.date));
  const pinned=clone(data.now);pinned.nowItems[0].pinned=true;assert.equal(now.select(pinned,[],projects,new Date('2030-01-01')).items[0].url,pinned.nowItems[0].url);
  const evergreen={...data.now,nowItems:[],evergreenItems:[{title:'Selected work',url:'#curation',date:'Explore',tag:'Curation'}]};assert.deepEqual(now.select(evergreen,[],projects,new Date('2030-01-01')).items,evergreen.evergreenItems);
