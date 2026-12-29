@@ -1,5 +1,4 @@
 [
-  
   {
     "slug": "humanoid-fall-flat",
     "title": "Humanoid: Fall Flat",
@@ -12,11 +11,11 @@
     "date": "October 18, 2026",
     "introduction": "Co-organized by UAAD and Creative Coding NYC at Hex House, Humanoid: Fall Flat turned robotic failures, glitches, and breakdowns into material for artistic experimentation and collective inquiry. Through kinetic installations, robotic performance, artist talks, and an interactive online archive, the program explored the gap between the promises of automation and the messy realities of machines in the physical world. Blending humor with critical reflection, the event questioned the hidden labor, infrastructures, and ideologies sustaining our increasingly automated future. The evening also featured audience voting, music, a raffle, and a community gathering celebrating four years of UAAD and three years of Creative Coding NYC.",
     "program": [
-  "7:00 PM · Doors open, installations, and DJ set by Chuw3i",
-  "8:00 PM · Welcome remarks and artist talks by Michelle Wu, Sydney Ziems, and Jonah King",
-  "9:00 PM · Community gathering and DJ set by SELEKTRA",
-  "10:00 PM · Raffle prize announcements"
-],
+      "7:00 PM · Doors open, installations, and DJ set by Chuw3i",
+      "8:00 PM · Welcome remarks and artist talks by Michelle Wu, Sydney Ziems, and Jonah King",
+      "9:00 PM · Community gathering and DJ set by SELEKTRA",
+      "10:00 PM · Raffle prize announcements"
+    ],
     "url": "https://uaad.art/humanoid-fall-flat/",
     "image": "images/humanoid/cover.webp",
     "imageAlt": "Humanoid: Fall Flat event documentation",
@@ -140,9 +139,7 @@
       }
     ],
     "tags": [
-      "Exhibition",
-      "Performance",
-      "Talk"
+      "Community"
     ]
   },
   {
@@ -210,7 +207,7 @@
         "image": "images/bacch-3/gallery/09.jpg",
         "imageAlt": "Project preview photograph",
         "photoCredit": ""
-      },  
+      },
       {
         "image": "images/bacch-3/gallery/10.jpg",
         "imageAlt": "Project preview photograph",
@@ -245,7 +242,7 @@
         "image": "images/bacch-3/gallery/16.jpg",
         "imageAlt": "Project preview photograph",
         "photoCredit": ""
-      },  
+      },
       {
         "image": "images/bacch-3/gallery/17.jpg",
         "imageAlt": "Project preview photograph",
@@ -443,7 +440,6 @@
         "imageAlt": "Project preview photograph",
         "photoCredit": ""
       }
-
     ],
     "participants": [
       {
@@ -739,7 +735,6 @@
         "imageAlt": "Project preview photograph",
         "photoCredit": ""
       },
-      
       {
         "image": "images/ccc/gallery/webp/08.webp",
         "imageAlt": "Project preview photograph",
@@ -878,7 +873,7 @@
         "image": "images/aaaah/gallery/webp/010.webp",
         "imageAlt": "Project preview photograph",
         "photoCredit": ""
-      },  
+      },
       {
         "image": "images/aaaah/gallery/webp/011.webp",
         "imageAlt": "Project preview photograph",
