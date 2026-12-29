@@ -75,3 +75,13 @@ test('writing platforms are optional plain text and retain existing credits and 
  const result=lib.save(dir,req,s);assert.equal(result.state.data.writing[0].platform,undefined);assert.equal(result.state.data.writing[1].credit,before.data.writing[1].credit);assert.equal(result.state.data.writing[1].url,before.data.writing[1].url);
  const bad=request(result.state);bad.data.writing[0].platform='<b>Not plain text</b>';assert.throws(()=>lib.plan(dir,bad,s),/plain text/);
 });
+
+test('legacy tags remain intact until deliberately edited; explicit empty and replacement tags save without fallback',t=>{
+ const rootState=lib.readState(root),legacy=rootState.data.curation.find(p=>p.slug==='worlds-adrift');assert.equal(legacy.tag,'Performance');assert.equal(legacy.tags,undefined);
+ const dir=fixture(t),s=stage(t,dir),before=lib.readState(dir),req=request(before);
+ const draft=req.data.curation.find(p=>p.slug===legacy.slug);draft.tags=[];delete draft.tag;
+ const cleared=lib.save(dir,req,s);const saved=cleared.state.data.curation.find(p=>p.slug===legacy.slug);assert.deepEqual(saved.tags,[]);assert.equal(saved.tag,undefined);
+ const replacement=request(cleared.state),changed=replacement.data.curation.find(p=>p.slug===legacy.slug);changed.tags=['New Tag'];const result=lib.save(dir,replacement,s);assert.deepEqual(result.state.data.curation.find(p=>p.slug===legacy.slug).tags,['New Tag']);
+ const fallback=now.select({...before.data.now,nowItems:[],evergreenItems:[]},[],[{...legacy,tags:['New Tag'],tag:'Stale'}],new Date('2035-01-01'));assert.equal(fallback.items[0].tag,'New Tag');
+ const source=read('_content-manager/app.js');assert.doesNotMatch(source,/Primary \/ legacy tag/);assert.match(source,/const tags=selectedTags\(record\)/);
+});

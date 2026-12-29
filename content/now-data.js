@@ -29,7 +29,7 @@ function select(config,shows,projects,today=new Date()){
   const evergreen=Array.isArray(config.evergreenItems)?config.evergreenItems:[];
   if(evergreen.length)return {heading:config.fallbackHeading||'Explore my work',items:evergreen};
   const pastProjects=(projects||[]).map(p=>({p,rank:rankProject(p)})).filter(x=>x.rank!==null&&x.rank<=now).sort((a,b)=>b.rank-a.rank);
-  const candidates=[...pastProjects.map(({p,rank})=>({rank,item:{date:p.date||p.year,title:p.title,url:'#project/'+p.slug,tag:p.tag||p.category}})),...(shows||[]).map(p=>({rank:day(p.date),item:{date:p.date,title:p.title,url:p.url||'#music',tag:'Performance'}})).filter(x=>x.rank!==null&&x.rank<=now)].sort((a,b)=>b.rank-a.rank);
+  const candidates=[...pastProjects.map(({p,rank})=>({rank,item:{date:p.date||p.year,title:p.title,url:'#project/'+p.slug,tag:Array.isArray(p.tags)?(p.tags[0]||p.category):(p.tag||p.category)}})),...(shows||[]).map(p=>({rank:day(p.date),item:{date:p.date,title:p.title,url:p.url||'#music',tag:'Performance'}})).filter(x=>x.rank!==null&&x.rank<=now)].sort((a,b)=>b.rank-a.rank);
   candidates.forEach(({item})=>add(item));
   if(!items.length)return {heading:config.fallbackHeading||'Explore my work',items:[]};
   return {heading:config.fallbackHeading||'Recent work',items};

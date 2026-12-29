@@ -35,7 +35,7 @@ function validate(data){
  for(const category of PROJECTS)for(const p of array(data[category],category)){
    object(p,category);if(!slugOK(p.slug)||slugs.has(p.slug))throw Error('Invalid/duplicate project slug: '+p.slug);slugs.add(p.slug);
    if(p.category!==category)throw Error(p.slug+': category must match its content file');
-   required(p.title,p.slug+' title');required(p.year,p.slug+' year');required(p.tag,p.slug+' primary tag');
+   required(p.title,p.slug+' title');required(p.year,p.slug+' year');if(p.tags===undefined)required(p.tag,p.slug+' legacy tag');
    if(p.tags!==undefined&&array(p.tags,p.slug+' tags').some(t=>typeof t!=='string'||!t.trim()))throw Error(p.slug+': invalid tags');
    checkURL(p.url,p.slug+' URL');assetPath(p.image,p.slug+' cover');attr(p.imageAlt,p.slug+' alt text');
    if(p.gallery!==undefined)for(const item of array(p.gallery,p.slug+' gallery')){object(item,'Gallery item');if(!item.image&&!item.video)throw Error(p.slug+': gallery item needs image or video');assetPath(item.image,'Gallery image');assetPath(item.video,'Gallery video');assetPath(item.poster,'Video poster');attr(item.imageAlt,'Gallery alt text');}

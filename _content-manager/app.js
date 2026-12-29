@@ -63,10 +63,11 @@ function listField(label,obj,key,opts={}){
 }
 
 function tagKey(value){return typeof value==='string'?value.trim().normalize('NFKC').toLocaleLowerCase('en-US'):'';}
+function selectedTags(record){return Array.isArray(record.tags)?record.tags:(typeof record.tag==='string'&&record.tag.trim()?[record.tag]:[]);}
 function knownTags(data){
   const result=new Map();
   for(const record of PROJECTS.flatMap(k=>data?.[k]||[]))
-    for(const tag of Array.isArray(record.tags)?record.tags:(record.tag?[record.tag]:[])){const key=tagKey(tag);if(key&&!result.has(key))result.set(key,tag);}
+    for(const tag of selectedTags(record)){const key=tagKey(tag);if(key&&!result.has(key))result.set(key,tag);}
   return result;
 }
 function tagSuggestions(data,selected,query){
@@ -82,14 +83,14 @@ function appendTag(tags,value,data){
 }
 let tagFieldCounter=0;
 function tagField(record){
-  const tags=Array.isArray(record.tags)?record.tags:[];
+  const tags=selectedTags(record);
   const id='tag-options-'+(++tagFieldCounter);
   const chips=node('div',{class:'tag-chips'});
   const input=node('input',{type:'text',class:'tag-input',placeholder:'Search or add tag…','aria-label':'Search or add category or tag','aria-autocomplete':'list','aria-expanded':'false','aria-controls':id,role:'combobox',autocomplete:'off'});
   const popup=node('div',{id,class:'tag-menu',role:'listbox',hidden:true,'aria-label':'Available tags'});
   const widget=node('div',{class:'tag-field'},[node('span',{class:'field-label',text:'Categories / tags'}),node('div',{class:'tag-box'},[chips,input]),popup]);
   let options=[],active=-1;
-  function updateList(){record.tags=tags;if(!record.tag&&tags.length)record.tag=tags[0];dirty();}
+  function updateList(){record.tags=tags;delete record.tag;dirty();renderLibrary();}
   function refreshChips(focusIndex){
     chips.replaceChildren();
     tags.forEach((tag,index)=>{
@@ -112,7 +113,6 @@ function tagField(record){
   }
   function choose(option){
     if(!option)return;
-    if(!Array.isArray(record.tags))record.tags=tags;
     if(appendTag(tags,option.value,S.data)){updateList();refreshChips();input.value='';}
     input.focus();show();
   }
@@ -202,9 +202,9 @@ function renderLibrary(){
  if(!PROJECTS.includes(S.panel))return;const grid=$('library-grid'),query=$('search').value.trim().toLowerCase();grid.replaceChildren();
  const array=S.data[S.panel];
  for(const [i,p] of array.entries()){
-  if(query&&![p.title,p.slug,p.year,...(p.tags||[p.tag])].join(' ').toLowerCase().includes(query))continue;
+  if(query&&![p.title,p.slug,p.year,...selectedTags(p)].join(' ').toLowerCase().includes(query))continue;
   const cover=node('div',{class:'card-cover'}),src=visibleURL(p.image);if(src){const image=node('img',{src,alt:'',loading:'lazy'});image.addEventListener('error',()=>cover.replaceChildren(node('span',{class:'placeholder',text:'No cover'})));cover.append(image);}else cover.append(node('span',{class:'placeholder',text:'No cover'}));
-  const card=node('button',{type:'button',class:'card','aria-pressed':String(S.selected===p)},[cover,node('div',{class:'card-copy'},[node('h3',{text:p.title||'Untitled'}),node('p',{text:[p.year,...(p.tags||[p.tag])].filter(Boolean).join(' · ')}),node('p',{class:'card-summary',text:p.description||''})])]);
+  const card=node('button',{type:'button',class:'card','aria-pressed':String(S.selected===p)},[cover,node('div',{class:'card-copy'},[node('h3',{text:p.title||'Untitled'}),node('p',{text:[p.year,...selectedTags(p)].filter(Boolean).join(' · ')}),node('p',{class:'card-summary',text:p.description||''})])]);
   card.addEventListener('click',()=>{S.selected=p;render();});
   const wrap=node('article',{class:'portfolio-library-card'},[node('div',{class:'nested-head portfolio-card-grip'}),card]);grid.append(reorderDrag(wrap,array,i));
  }
@@ -213,7 +213,7 @@ function renderLibrary(){
 function newRecord(){
  if(S.busy||!PROJECTS.includes(S.panel))return;
  const defaults={curation:'Exhibition',event:'Community',design:'Brand'};
- const p={slug:'',title:'',year:String(new Date().getFullYear()),category:S.panel,tag:defaults[S.panel],description:'',role:'',date:'',introduction:'',url:'',image:'',imageAlt:'',photoCredit:'',gallery:[],...(S.panel==='design'?{client:''}:{venue:'',program:[],participants:[]})};
+ const p={slug:'',title:'',year:String(new Date().getFullYear()),category:S.panel,tags:[defaults[S.panel]],description:'',role:'',date:'',introduction:'',url:'',image:'',imageAlt:'',photoCredit:'',gallery:[],...(S.panel==='design'?{client:''}:{venue:'',program:[],participants:[]})};
  S.data[S.panel].push(p);S.selected=p;dirty();render();$('title-field')?.focus();
 }
 function removeProject(p){if(!confirm('Remove this project from your local content? Its existing media will not be deleted.'))return;if(isPublished(p))S.deleted.add(p.slug);S.data[S.panel].splice(S.data[S.panel].indexOf(p),1);S.selected=null;dirty();render();}
@@ -383,7 +383,7 @@ function gallery(p){
  node('div',{class:'gallery-grid'},array.map((item,index)=>{const type=item.video?'video':'image';const fields=[assetPreview(item.video||item.image,type),choice('Media type',type,[['image','Image'],['video','Video']],v=>{if(v==='video'){item.video=item.image||'';delete item.image;}else{item.image=item.video||'';delete item.video;}dirty();rerender();}),prop('Path / URL',item,type==='video'?'video':'image'),prop('Alternative text',item,'imageAlt'),prop('Photo credit',item,'photoCredit'),type==='video'?prop('Poster path (optional)',item,'poster',{omitEmpty:true}):null];return reorderDrag(nested('Media '+(index+1),fields,itemControls(array,index)),array,index);}))]
 }
 function projectEditor(p){
- const details=[field('Title',p.title,v=>setTitle(p,v),{id:'title-field'}),slugField(p),row(prop('Year',p,'year'),prop('Date display',p,'date')),tagField(p),prop('Primary / legacy tag',p,'tag',{hint:'Used by older cards without multi-tags. The current website uses selected tags where available.'}),prop('Role',p,'role'),prop(p.category==='design'?'Client':'Venue',p,p.category==='design'?'client':'venue'),prop('URL',p,'url')];
+ const details=[field('Title',p.title,v=>setTitle(p,v),{id:'title-field'}),slugField(p),row(prop('Year',p,'year'),prop('Date display',p,'date')),tagField(p),prop('Role',p,'role'),prop(p.category==='design'?'Client':'Venue',p,p.category==='design'?'client':'venue'),prop('URL',p,'url')];
  return node('div',{},[group('Project details',details),group('Cover',projectCover(p)),group('Description',[prop('Short description (archive cards)',p,'description',{multiline:true,rows:3}),...richEditor('Full description / About the project',p,'introduction')]),p.category==='design'?null:group('Program',listField('Program entries',p,'program')),p.category==='design'?null:group('Participants',arrayEditor(p,'participants','Group',item=>[prop('Heading',item,'heading'),prop('Names',item,'names',{multiline:true,rows:4})],()=>({heading:'',names:''}))),group('Gallery',gallery(p),'Drag the grip to reorder. Uploads stay local until you publish.'),advanced(p,next=>{if(!next||typeof next!=='object'||next.category!==p.category||((isPublished(p)||S.locked.has(p))&&next.slug!==p.slug))throw Error('Project category and published slug are locked.');const i=S.data[p.category].indexOf(p);S.data[p.category][i]=next;S.selected=next;if(isPublished(p))S.publishedRecords.add(next);if(S.locked.has(p))S.locked.add(next);})]);
 }
 function dataField(label,obj,key,opts={}){return prop(label,obj,key,opts);}
