@@ -299,8 +299,8 @@ body.theme-neutral{background:#FFF6F0;color:#111111}
         <a class="instagram" href="#" target="_blank" rel="noopener noreferrer">Instagram ↗︎︎</a>
         <a class="email" href="#" target="_blank" rel="noopener noreferrer">Email ↗︎︎</a>
         <a class="linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn ↗︎︎</a>
-        <button class="theme-toggle" type="button" aria-label="Switch to neutral colors" aria-pressed="false">
-          <span>Color mode</span>
+        <button class="theme-toggle" type="button" aria-label="Black &amp; White Mode" aria-pressed="false">
+          <span class="theme-mode-label">Black &amp; White Mode</span>
           <span class="theme-switch" aria-hidden="true"><span class="theme-thumb"></span></span>
         </button>
       </div>
@@ -354,7 +354,7 @@ async function loadContent(){
   render();
 }
 const themeToggle=document.querySelector('.theme-toggle');
-function setTheme(neutral){document.body.classList.toggle('theme-neutral',neutral);themeToggle.setAttribute('aria-pressed',String(neutral));themeToggle.setAttribute('aria-label',neutral?'Switch to red colors':'Switch to neutral colors');const portrait=document.querySelector('.home-portrait');if(portrait)portrait.src=neutral?portraitNeutral:portraitRed;try{localStorage.setItem('amy-portfolio-theme',neutral?'neutral':'red')}catch{}}
+function setTheme(neutral){document.body.classList.toggle('theme-neutral',neutral);themeToggle.setAttribute('aria-pressed',String(neutral));const destination=neutral?'Color Mode':'Black & White Mode';themeToggle.setAttribute('aria-label',destination);themeToggle.querySelector('.theme-mode-label').textContent=destination;const portrait=document.querySelector('.home-portrait');if(portrait)portrait.src=neutral?portraitNeutral:portraitRed;try{localStorage.setItem('amy-portfolio-theme',neutral?'neutral':'red')}catch{}}
 try{setTheme(localStorage.getItem('amy-portfolio-theme')==='neutral')}catch{setTheme(false)}
 themeToggle.addEventListener('click',()=>setTheme(!document.body.classList.contains('theme-neutral')));
 const labels={curation:'Curation',event:'Event Production',design:'Design',writing:'Writing / Editing'};
