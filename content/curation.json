@@ -6,12 +6,12 @@
     "category": "curation",
     "tag": "Exhibition",
     "description": "An exhibition bringing biotechnology, sculpture, scent, moving image, and computational media into dialogue around extraction and ecological transformation.",
-    "role": "Co-Organizer · Curatorial & Production Lead",
+    "role": "Curator · Production Lead · Program Design · Visual Design · Marketing & PR",
     "venue": "MESH_ARTS, The Old American Can Factory, Brooklyn",
     "date": "October 23–24, 2026",
     "introduction": "Presented by UAAD at MESH_ARTS, The Substrate of Extraction brought biotechnology, sculpture, scent, moving image, and computational media into dialogue. Through cultured meat, microplastics, mealworms, and biological remains, the works examined how matter carries traces of industrial production, resource extraction, and ecological transformation. The exhibition asked what larger systems become visible when we attend to their smallest traces. Supported by the Agency for Cultural Affairs, Government of Japan; Japan Arts Council; CG-ARTS; WAN: Art & Tech Creators Global Network; and Japan Creator Support Fund.",
     "program": [
-      "October 23 · Exhibition opening, guided tour, and performance",
+      "October 23 · Exhibition opening, curator-guided tour, and performance by William Takao Elliot",
       "October 24 · Exhibition and artist talks"
     ],
     "url": "https://luma.com/v77g2ygo",
@@ -159,12 +159,40 @@
       {
         "heading": "Artists",
         "names": "Lisa Marina Komiya · Tsuyoshi Anzai · Shahira Hammad · William Takao Eliot · Yan Shao"
+      },
+      {
+        "heading": "Curator",
+        "names": "Amy Xiaofan Jiang"
+      },
+      {
+        "heading": "Supporting Organizations",
+        "names": "​Agency for Cultural Affairs, Government of Japan; Japan Arts Council; CG-ARTS; WAN: Art & Tech Creators Global Network; Japan Creator Support Fund"
       }
     ],
     "tags": [
       "Exhibition",
       "Performance",
       "Talk"
+    ],
+    "body": [
+      {
+        "type": "heading2",
+        "runs": [
+          {
+            "text": "Curatorial Statement"
+          }
+        ],
+        "text": "Curatorial Statement"
+      },
+      {
+        "type": "paragraph",
+        "runs": [
+          {
+            "text": "What can a cell reveal about ownership? What can a microorganism transmit across generations and borders? What histories remain in a grain of sand, a fragment of plastic, or the shell of a dead barnacle?\n\n​Spanning biotechnology, traditional craft, sculpture, scent, moving image, and computational media, the works in The Substrate of Extraction turn to materials and processes that often remain beneath the threshold of human attention. Cells divide, mold spreads, mealworms digest, plastics circulate, scents diffuse, and biological remains acquire digital afterlives. Yet histories of industrial production, resource extraction, ecological transformation, and unequal exchange have always been embedded within matter itself.\n\n​A substrate is the matter upon which something grows, acts, or leaves a trace. In this exhibition, it is both what extraction operates upon and the ground through which extraction reveals itself. Through dialogue across cultures and disciplines, The Substrate of Extraction asks what structures become visible when we attend to their smallest traces."
+          }
+        ],
+        "text": "What can a cell reveal about ownership? What can a microorganism transmit across generations and borders? What histories remain in a grain of sand, a fragment of plastic, or the shell of a dead barnacle?\n\n​Spanning biotechnology, traditional craft, sculpture, scent, moving image, and computational media, the works in The Substrate of Extraction turn to materials and processes that often remain beneath the threshold of human attention. Cells divide, mold spreads, mealworms digest, plastics circulate, scents diffuse, and biological remains acquire digital afterlives. Yet histories of industrial production, resource extraction, ecological transformation, and unequal exchange have always been embedded within matter itself.\n\n​A substrate is the matter upon which something grows, acts, or leaves a trace. In this exhibition, it is both what extraction operates upon and the ground through which extraction reveals itself. Through dialogue across cultures and disciplines, The Substrate of Extraction asks what structures become visible when we attend to their smallest traces."
+      }
     ]
   },
   {
@@ -178,7 +206,7 @@
     "slug": "dis-consent",
     "photoCredit": " August 2, 2026 · Mesh Art Center, New York",
     "imageAlt": "Yellow graphic artwork over a floral photograph",
-    "role": "Curatoror · Production Lead · Program Design · Visual Design · Marketing & PR",
+    "role": "Curator · Production Lead · Program Design · Visual Design · Marketing & PR",
     "venue": "Mesh Art Center, Brooklyn, New York",
     "date": "August 2, 2026",
     "introduction": "Through performance, interactive installations, and live generative media, (Dis)consent explores how consent, in an age of algorithms and ecological crisis, is assumed, negotiated, withdrawn, and manipulated in real time. Audiences are invited to command bodies, contribute data, reshape algorithmically generated images, and participate in speculative ecological systems.<br><br>Consent is often imagined as a clear agreement between autonomous individuals: an informed \"yes\" that authorizes participation and a \"no\" that withdraws it. Yet contemporary life increasingly unfolds within systems where agency is distributed across algorithms, interfaces, institutions, infrastructures, and ecological networks. Within these environments, consent rarely appears as a stable agreement. Instead, it is continuously assumed, negotiated, deferred, or manipulated in real time.<br><br>The works featured in (Dis)consent make these tensions visible where agency is distributed among audiences, performers, machines, and environments. As participation unfolds, the question is no longer whether consent has been given, but whether disconsent remains available.",
@@ -266,6 +294,26 @@
     "tags": [
       "Performance",
       "Talk"
+    ],
+    "body": [
+      {
+        "type": "heading2",
+        "runs": [
+          {
+            "text": "Curatorial Statement"
+          }
+        ],
+        "text": "Curatorial Statement"
+      },
+      {
+        "type": "paragraph",
+        "runs": [
+          {
+            "text": "Through performance, interactive installations, and live generative media, (Dis)consent explores how consent, in an age of algorithms and ecological crisis, is assumed, negotiated, withdrawn, and manipulated in real time. Audiences are invited to command bodies, contribute data, reshape algorithmically generated images, and participate in speculative ecological systems.\n\nConsent is often imagined as a clear agreement between autonomous individuals: an informed \"yes\" that authorizes participation and a \"no\" that withdraws it. Yet contemporary life increasingly unfolds within systems where agency is distributed across algorithms, interfaces, institutions, infrastructures, and ecological networks. Within these environments, consent rarely appears as a stable agreement. Instead, it is continuously assumed, negotiated, deferred, or manipulated in real time.\n\nThe works featured in (Dis)consent make these tensions visible where agency is distributed among audiences, performers, machines, and environments. As participation unfolds, the question is no longer whether consent has been given, but whether disconsent remains available."
+          }
+        ],
+        "text": "Through performance, interactive installations, and live generative media, (Dis)consent explores how consent, in an age of algorithms and ecological crisis, is assumed, negotiated, withdrawn, and manipulated in real time. Audiences are invited to command bodies, contribute data, reshape algorithmically generated images, and participate in speculative ecological systems.\n\nConsent is often imagined as a clear agreement between autonomous individuals: an informed \"yes\" that authorizes participation and a \"no\" that withdraws it. Yet contemporary life increasingly unfolds within systems where agency is distributed across algorithms, interfaces, institutions, infrastructures, and ecological networks. Within these environments, consent rarely appears as a stable agreement. Instead, it is continuously assumed, negotiated, deferred, or manipulated in real time.\n\nThe works featured in (Dis)consent make these tensions visible where agency is distributed among audiences, performers, machines, and environments. As participation unfolds, the question is no longer whether consent has been given, but whether disconsent remains available."
+      }
     ]
   },
   {
@@ -372,7 +420,7 @@
     "slug": "attention-distraction",
     "photoCredit": "May 8–9, 2026 · The Blanc, New York",
     "imageAlt": "Project preview photograph",
-    "role": "Curatorial & Production Lead · Program Design · Visual Design · Marketing & PR",
+    "role": "Curator · Production Lead · Program Design · Visual Design · Marketing & PR",
     "venue": "The Blanc",
     "date": "May 8–9, 2026",
     "introduction": "We live in a moment of unprecedented competition for attention in a world shaped by ever-growing crises and conflicts.<br><br>Wars and colonization unfold across multiple regions. Political scandals emerge only to be quickly forgotten. Technological power concentrates in the hands of corporations and technocratic institutions. And with the rise of artificial intelligence and the attention economy, our attention has been further commodified and exploited through information that is exaggerated, fabricated, or manufactured.<br><br>We are physically present in the world, yet simultaneously networked to multiple elsewheres. Our perception is shaped not only by what we choose to look at, but also by the technological infrastructures, media platforms, and ideological powers that direct our gaze.<br><br>Before we pay attention to something, we need to examine: what gravitational forces are redirecting our attention, and from what? When our vision turns toward a certain orientation, what falls outside the frame?<br><br>Artists have long intervened in these dynamics by reshaping how we look, notice, and interpret the world. This exhibition brings together interactive installations, net art, XR, artist-made games, algorithmic system, live performance and artist talks, exploring distraction as a strategy for commanding attention in the mode of refusal, interference, and subversion.",
@@ -516,6 +564,26 @@
     "tags": [
       "Exhibition",
       "Talk"
+    ],
+    "body": [
+      {
+        "type": "heading2",
+        "runs": [
+          {
+            "text": "Curatorial Statement"
+          }
+        ],
+        "text": "Curatorial Statement"
+      },
+      {
+        "type": "paragraph",
+        "runs": [
+          {
+            "text": "We live in a moment of unprecedented competition for attention in a world shaped by ever-growing crises and conflicts.\n\nWars and colonization unfold across multiple regions. Political scandals emerge only to be quickly forgotten. Technological power concentrates in the hands of corporations and technocratic institutions. And with the rise of artificial intelligence and the attention economy, our attention has been further commodified and exploited through information that is exaggerated, fabricated, or manufactured.\n\nWe are physically present in the world, yet simultaneously networked to multiple elsewheres. Our perception is shaped not only by what we choose to look at, but also by the technological infrastructures, media platforms, and ideological powers that direct our gaze.\n\nBefore we pay attention to something, we need to examine: what gravitational forces are redirecting our attention, and from what? When our vision turns toward a certain orientation, what falls outside the frame?\n\nArtists have long intervened in these dynamics by reshaping how we look, notice, and interpret the world. This exhibition brings together interactive installations, net art, XR, artist-made games, algorithmic system, live performance and artist talks, exploring distraction as a strategy for commanding attention in the mode of refusal, interference, and subversion."
+          }
+        ],
+        "text": "We live in a moment of unprecedented competition for attention in a world shaped by ever-growing crises and conflicts.\n\nWars and colonization unfold across multiple regions. Political scandals emerge only to be quickly forgotten. Technological power concentrates in the hands of corporations and technocratic institutions. And with the rise of artificial intelligence and the attention economy, our attention has been further commodified and exploited through information that is exaggerated, fabricated, or manufactured.\n\nWe are physically present in the world, yet simultaneously networked to multiple elsewheres. Our perception is shaped not only by what we choose to look at, but also by the technological infrastructures, media platforms, and ideological powers that direct our gaze.\n\nBefore we pay attention to something, we need to examine: what gravitational forces are redirecting our attention, and from what? When our vision turns toward a certain orientation, what falls outside the frame?\n\nArtists have long intervened in these dynamics by reshaping how we look, notice, and interpret the world. This exhibition brings together interactive installations, net art, XR, artist-made games, algorithmic system, live performance and artist talks, exploring distraction as a strategy for commanding attention in the mode of refusal, interference, and subversion."
+      }
     ]
   },
   {
@@ -525,7 +593,7 @@
     "category": "curation",
     "tag": "Exhibition",
     "description": "A playable Soho exhibition of artist-made games, XR, live interfaces, and moving-image works.",
-    "role": "Curatorial & Production Lead · Program Design · Visual Design · Marketing & PR",
+    "role": "Co-Curator · Production Lead · Program Design · Visual Design · Marketing & PR",
     "venue": "393 Broadway, 2nd Floor, New York",
     "date": "December 12, 2025",
     "introduction": "Co-curated with Danielle Paterson, Neuromantics turned a Soho loft into a playable ecosystem. Artists created worlds with their own rules, some open and others unlocked through collaboration, exchange, or participation. Visitors shaped what each work revealed, while evening live sets activated the space through audio interfaces and experimental sound.",
@@ -667,11 +735,26 @@
       {
         "heading": "Live sets",
         "names": "Ana Roman · Raven Tao with visuals by Yiou Wang · MAYSUN"
+      },
+      {
+        "heading": "Co-Curators",
+        "names": "Danielle Paterson · Amy Xiaofan Jiang"
       }
     ],
     "tags": [
       "Exhibition",
       "Performance"
+    ],
+    "body": [
+      {
+        "type": "paragraph",
+        "runs": [
+          {
+            "text": "Neuromantics is a one-day event on December 12 that turns a Soho loft into a playable ecosystem of artist-made games, XR works, live interfaces, and moving-image pieces. Running from 4 - 11 PM at 393 Broadway, 2nd Fl, the event builds on the structural logic found in Neuromancer, the 1984 novel by William Gibson, where meaning is shaped by how people move through networks. Neuromantics approaches this idea through gaming. Works shift, open, or change state based on human action and interaction.\n\nAcross the space, artists create environments with their own systems and rules. Some projects are open. Others must be unlocked through participation, collaboration, or exchange. Each work becomes a worldbuilding exercise that depends on the visitor to operate, complete, or reveal it.\n\nThe participating artists include Aurora Mititelu, Erin Robinson + Jamie Turner, Jackie Liu, Jonah King, Tee Topor, Ian Cox, Hiba Ali, Pearlyn Lii, Chia Amisola, Shashwath Santosh + Nithin Eluvathingal, Ian Cox, Tommy Martinez, Peter Nichols, the Cybernetics Image Library, the collective of Lois He, Vio Zhu, John Luo, Kaiyang Zhao.\n\nThe evening program (8 - 10 PM) includes a sequence of live sets by Ana Roman, Raven Tao (with visuals by Yiou Wang) and MAYSUN that activate the space with audio interfaces, DIY instruments, and experimental sound.\n\nWork is available via Metalabel, inviting the audience to navigate a new system of play, access, and interaction.\n\nThis event is co-organized by Underground Art And Design and Danielle Paterson and supported by FLORA, a professional creative workflow system that brings text, image, and video models together through a node-based intelligent canvas. Built for designers, filmmakers, agency teams, and art students, FLORA offers a powerful and controllable AI toolkit that aligns with our shared commitment to thoughtful, artist-driven innovation."
+          }
+        ],
+        "text": "Neuromantics is a one-day event on December 12 that turns a Soho loft into a playable ecosystem of artist-made games, XR works, live interfaces, and moving-image pieces. Running from 4 - 11 PM at 393 Broadway, 2nd Fl, the event builds on the structural logic found in Neuromancer, the 1984 novel by William Gibson, where meaning is shaped by how people move through networks. Neuromantics approaches this idea through gaming. Works shift, open, or change state based on human action and interaction.\n\nAcross the space, artists create environments with their own systems and rules. Some projects are open. Others must be unlocked through participation, collaboration, or exchange. Each work becomes a worldbuilding exercise that depends on the visitor to operate, complete, or reveal it.\n\nThe participating artists include Aurora Mititelu, Erin Robinson + Jamie Turner, Jackie Liu, Jonah King, Tee Topor, Ian Cox, Hiba Ali, Pearlyn Lii, Chia Amisola, Shashwath Santosh + Nithin Eluvathingal, Ian Cox, Tommy Martinez, Peter Nichols, the Cybernetics Image Library, the collective of Lois He, Vio Zhu, John Luo, Kaiyang Zhao.\n\nThe evening program (8 - 10 PM) includes a sequence of live sets by Ana Roman, Raven Tao (with visuals by Yiou Wang) and MAYSUN that activate the space with audio interfaces, DIY instruments, and experimental sound.\n\nWork is available via Metalabel, inviting the audience to navigate a new system of play, access, and interaction.\n\nThis event is co-organized by Underground Art And Design and Danielle Paterson and supported by FLORA, a professional creative workflow system that brings text, image, and video models together through a node-based intelligent canvas. Built for designers, filmmakers, agency teams, and art students, FLORA offers a powerful and controllable AI toolkit that aligns with our shared commitment to thoughtful, artist-driven innovation."
+      }
     ]
   },
   {
@@ -681,7 +764,7 @@
     "category": "curation",
     "tag": "Virtual Curation",
     "description": "An immersive virtual exhibition exploring how people erased or distorted by algorithms can reclaim technological space.",
-    "role": "Curatorial & Production Lead · Chief Editor · 3D Design · Marketing & PR",
+    "role": "Curator · Production Lead · Chief Editor · 3D Design · Marketing & PR",
     "venue": "New Art City (virtual)",
     "date": "September 8, 2025",
     "introduction": "In the feedback loops of machine learning, certain bodies, cultures, and ways of knowing are made visible, distorted, or erased. Like ghosts—excluded yet ever-present—they haunt the machine. They slip through algorithmic blind spots, bend systems’ logic, and disrupt with glitches and ruptures that unsettle computational control. But ghosts don’t just haunt—they rewire. They assert presence, reframe meaning, and speak in forms the system was never trained to understand. Through cracks in the loop, they reemerge as designers of new imaginaries for themselves and for the communities the system failed to see.",
@@ -721,7 +804,7 @@
     "slug": "technomirage-parsons",
     "photoCredit": "November 4, 2025 · Online · Parsons School of Design",
     "imageAlt": "Project preview photograph",
-    "role": "Co-Organizer, Curator, and Co-Facilitator",
+    "role": "Co-Organizer · Curator · Co-Facilitator",
     "venue": "Online · Parsons School of Design",
     "date": "November 4, 2025",
     "introduction": "Presented by UAAD and Parsons School of Design Strategies, this online edition of TechnoMirage brought artists, designers, and technologists into a conversation about creative AI. Panelists discussed authorship, ethics, access, and how AI reshapes collaboration and creative labor.",
@@ -765,6 +848,107 @@
         "heading": "Co-hosts",
         "names": "Amy Xiaofan Jiang · Julienne DeVita"
       }
+    ],
+    "body": [
+      {
+        "type": "paragraph",
+        "runs": [
+          {
+            "text": "Presented by UAAD and Parsons School of Design Strategies, this online edition of TechnoMirage brought artists, designers, and technologists into a conversation about creative AI. Panelists discussed authorship, ethics, access, and how AI reshapes collaboration and creative labor."
+          }
+        ],
+        "text": "Presented by UAAD and Parsons School of Design Strategies, this online edition of TechnoMirage brought artists, designers, and technologists into a conversation about creative AI. Panelists discussed authorship, ethics, access, and how AI reshapes collaboration and creative labor."
+      },
+      {
+        "type": "heading2",
+        "runs": [
+          {
+            "text": "Jazsalyn"
+          }
+        ],
+        "text": "Jazsalyn"
+      },
+      {
+        "type": "paragraph",
+        "runs": [
+          {
+            "text": "Jazsalyn is an artist and technologist developing Ancestral Intelligence (2020–present), a framework exploring alternative AI and early forms of knowledge systems, philosophies, and traditions passed down through generations within indigenous and diasporic communities. Her work has been supported by Serpentine Arts Technologies, New Museum, Pioneer Works, Creative Time, and more. She has lectured at institutions including Harvard University and has been featured in publications such as Contemporary And, Cultured Magazine, It's Nice That, Vogue, and The New Yorker."
+          }
+        ],
+        "text": "Jazsalyn is an artist and technologist developing Ancestral Intelligence (2020–present), a framework exploring alternative AI and early forms of knowledge systems, philosophies, and traditions passed down through generations within indigenous and diasporic communities. Her work has been supported by Serpentine Arts Technologies, New Museum, Pioneer Works, Creative Time, and more. She has lectured at institutions including Harvard University and has been featured in publications such as Contemporary And, Cultured Magazine, It's Nice That, Vogue, and The New Yorker."
+      },
+      {
+        "type": "heading2",
+        "runs": [
+          {
+            "text": "Ziv Epstein"
+          }
+        ],
+        "text": "Ziv Epstein"
+      },
+      {
+        "type": "paragraph",
+        "runs": [
+          {
+            "text": "Ziv Epstein is an American multi-media artist whose artworks are concerned with critical worldbuilding and human agency in era of artificial intelligence. Ziv's work has been exhibited at Ars Electronica, New Art City, The Vienna Museum of Technology, Muzeum Sztuki, the MIT Museum, and Burning Man. His work has been featured in outlets like the New York Times, Scientific American, and NPR.\n"
+          }
+        ],
+        "text": "Ziv Epstein is an American multi-media artist whose artworks are concerned with critical worldbuilding and human agency in era of artificial intelligence. Ziv's work has been exhibited at Ars Electronica, New Art City, The Vienna Museum of Technology, Muzeum Sztuki, the MIT Museum, and Burning Man. His work has been featured in outlets like the New York Times, Scientific American, and NPR.\n"
+      },
+      {
+        "type": "heading2",
+        "runs": [
+          {
+            "text": "Joaquina Salgado\n"
+          }
+        ],
+        "text": "Joaquina Salgado\n"
+      },
+      {
+        "type": "paragraph",
+        "runs": [
+          {
+            "text": "Joaquina Salgado is a Berlin-based post-digital artist whose practice explores the entangled relationships between technology, the human body, and digital consciousness. Working at the intersection of art and science, she creates interactive installations, interfaces, virtual environments, and audiovisual performances that interrogate identity, memory, and perception within technological systems."
+          }
+        ],
+        "text": "Joaquina Salgado is a Berlin-based post-digital artist whose practice explores the entangled relationships between technology, the human body, and digital consciousness. Working at the intersection of art and science, she creates interactive installations, interfaces, virtual environments, and audiovisual performances that interrogate identity, memory, and perception within technological systems."
+      },
+      {
+        "type": "heading2",
+        "runs": [
+          {
+            "text": "Dominika Cupková\n"
+          }
+        ],
+        "text": "Dominika Cupková\n"
+      },
+      {
+        "type": "paragraph",
+        "runs": [
+          {
+            "text": "Dominika Čupková is an interdisciplinary artist and researcher connecting the dots between AI, art, design, and technology, with experience in PR, marketing, and research. She is a doctoral student at the Academy of Fine Arts and Design in Bratislava, where she explores what happens at the intersection of AI and design through a feminist lens. In 2024–2025, she was a visiting artist researcher at the Interactive Technologies Institute and the Faculty of Fine Arts, University of Lisbon, Portugal. She is the founder of the Institute of Machine Unlearning, a para-academic platform for workshops that critically and playfully reimagine our relations with technology and AI. She also co-founded Ladies, Wine & Design Slovakia, an initiative supporting women in the creative fields. Across her projects, she works to bring forth alternative narratives aimed at envisioning and creating a fairer, more inclusive AI.\n"
+          }
+        ],
+        "text": "Dominika Čupková is an interdisciplinary artist and researcher connecting the dots between AI, art, design, and technology, with experience in PR, marketing, and research. She is a doctoral student at the Academy of Fine Arts and Design in Bratislava, where she explores what happens at the intersection of AI and design through a feminist lens. In 2024–2025, she was a visiting artist researcher at the Interactive Technologies Institute and the Faculty of Fine Arts, University of Lisbon, Portugal. She is the founder of the Institute of Machine Unlearning, a para-academic platform for workshops that critically and playfully reimagine our relations with technology and AI. She also co-founded Ladies, Wine & Design Slovakia, an initiative supporting women in the creative fields. Across her projects, she works to bring forth alternative narratives aimed at envisioning and creating a fairer, more inclusive AI.\n"
+      },
+      {
+        "type": "heading2",
+        "runs": [
+          {
+            "text": "Julienne DeVita (co-host)"
+          }
+        ],
+        "text": "Julienne DeVita (co-host)"
+      },
+      {
+        "type": "paragraph",
+        "runs": [
+          {
+            "text": "Julienne DeVita leads courses at the intersection of AI, design, and futures for undergraduate and adult learners at Parsons School of Design. She has spearheaded curriculum design for undergraduate AI electives at the School of Design Strategies, Creative AI Leadership and Futures Studies programs in the Continuing and Professional Education department. Her pedagogical practice explores how emerging technologies shape creative practice, encouraging students to think critically about ethics, authorship, and long-term impact. In addition to teaching, Julienne is the founder of Liminal, a design futures agency that combines strategic foresight, systems thinking, and design methods to help clients imagine and plan for long-term change."
+          }
+        ],
+        "text": "Julienne DeVita leads courses at the intersection of AI, design, and futures for undergraduate and adult learners at Parsons School of Design. She has spearheaded curriculum design for undergraduate AI electives at the School of Design Strategies, Creative AI Leadership and Futures Studies programs in the Continuing and Professional Education department. Her pedagogical practice explores how emerging technologies shape creative practice, encouraging students to think critically about ethics, authorship, and long-term impact. In addition to teaching, Julienne is the founder of Liminal, a design futures agency that combines strategic foresight, systems thinking, and design methods to help clients imagine and plan for long-term change."
+      }
     ]
   },
   {
@@ -778,7 +962,7 @@
     "slug": "technomirage",
     "photoCredit": "September 21, 2025 · Index NYC, New York",
     "imageAlt": "Project preview photograph",
-    "role": "Co-Organizer",
+    "role": "Co-Organizer · Curator · Co-Facilitator",
     "venue": "Index NYC",
     "date": "September 21, 2025",
     "introduction": "How are creatives in NYC reclaiming, reimagining, and rewiring AI futures?<br><br>TechnoMirage is a half-day creative gathering exploring AI and speculative futures as tools for reclaiming, reimagining and making together. Across an afternoon of panel, workshop, installation and performance, we’ll ask: What stories does AI erase–and which ones can we reclaim? How can we turn the gap between promised tomorrows and lived realities into fertile ground for new visions?<br><br>The afternoon unfolds in three acts:<br><br>• RECLAIM: An artist panel featuring Carrie Wang, Luca Lee, and Munus Shih, who challenge extractive AI narratives and reclaim the technology as a tool for resistance, care, and agency;<br><br>• REIMAGINE: A speculative workshop led by Liminal, where we’ll explore how creatives might live, work, and relate to AI in the future–centering critical imagination, plurality, and collective visioning;<br><br>• REWIRE: A live sonic performance by Mason Youngblood, weaving together archival recordings with interacting artificial agents to evoke echoes of vanished voices in a speculative soundscape. And throughout the afternoon: Octologue by Interactive Items – eight AI-augmented figures, continuously present as living philosophical voices, from stoicism to mysticism, debating and reimagining human wisdom in real time.<br><br>Together, these sessions open a rare space to not just talk about AI’s futures, but to hear them, shape them, and step inside them.",
@@ -1084,6 +1268,26 @@
         "heading": "Artists and works",
         "names": "Jiayi Li, Audrey Chou & Enddle Jianhao Zheng (SPRING WORM, WORM) · Renner Yetong Xin, Crystal Yingbo Li, Rainee Yunyi Wang & Yilin Ye (SYMBIOTIC REVERIE) · Am’Blance (Body Took) · LOREM (Time Coils) · Dan Gorelick, Yuj Archetype & Enddle Jianhao Zheng (Elegy for a Terrestrial Collapse) · Interactive Items & Vasilii Miroliubov (CLAI)"
       }
+    ],
+    "body": [
+      {
+        "type": "paragraph",
+        "runs": [
+          {
+            "text": "The apocalypse has arrived. Final cries are swallowed in liquid ruin. Time fractures, collapses, and disappears. No origin, no inherited form. Life no longer emerges from the womb but through rupture, mutation, and synthetic gestation. [Ex Utero], Latin for \"outside the womb\" or \"beyond the uterus,\" is rebirth without a blueprint—an existence forged in the breakdown of structures, where form is never fixed, only recombined. "
+          }
+        ],
+        "text": "The apocalypse has arrived. Final cries are swallowed in liquid ruin. Time fractures, collapses, and disappears. No origin, no inherited form. Life no longer emerges from the womb but through rupture, mutation, and synthetic gestation. [Ex Utero], Latin for \"outside the womb\" or \"beyond the uterus,\" is rebirth without a blueprint—an existence forged in the breakdown of structures, where form is never fixed, only recombined. "
+      },
+      {
+        "type": "paragraph",
+        "runs": [
+          {
+            "text": "[Ex Utero] showcases six artifacts from the digital realm, each a relic of speculative realities, a fragment of mythologies still in flux, and an echo of futures that refuse to solidify. Without a singular lineage, they emerge from a landscape of continuing transformation, where species, bodies, and languages dissolve into one another. No Garden of Eden. No return to dust. The mutants only remain in the ceaseless becoming."
+          }
+        ],
+        "text": "[Ex Utero] showcases six artifacts from the digital realm, each a relic of speculative realities, a fragment of mythologies still in flux, and an echo of futures that refuse to solidify. Without a singular lineage, they emerge from a landscape of continuing transformation, where species, bodies, and languages dissolve into one another. No Garden of Eden. No return to dust. The mutants only remain in the ceaseless becoming."
+      }
     ]
   },
   {
@@ -1097,7 +1301,7 @@
     "image": "images/reconfig/cover.jpg",
     "imageAlt": "Project preview photograph",
     "photoCredit": "April 7, 2025 · Parsons School of Design, New York",
-    "role": "Co-Organizer",
+    "role": "Co-Organizer · Curator",
     "venue": "Parsons School of Design",
     "date": "April 7, 2025",
     "introduction": "Presented by Parsons School of Design and UAAD as part of the Design with AI course, this panel brought artists, designers, educators, and researchers into dialogue about how AI reshapes artistic practice and the ethical questions that follow.",
@@ -1151,6 +1355,84 @@
       {
         "heading": "Panelists",
         "names": "Carrie Sijia Wang · Sutanuka Jashu · Alina Nazmeeva"
+      },
+      {
+        "heading": "Curator",
+        "names": "Amy Xiaofan Jiang"
+      }
+    ],
+    "body": [
+      {
+        "type": "paragraph",
+        "runs": [
+          {
+            "text": "Presented by Parsons School of Design and UAAD as part of the Design with AI course, this panel brought artists, designers, educators, and researchers into dialogue about how AI reshapes artistic practice and the ethical questions that follow."
+          }
+        ],
+        "text": "Presented by Parsons School of Design and UAAD as part of the Design with AI course, this panel brought artists, designers, educators, and researchers into dialogue about how AI reshapes artistic practice and the ethical questions that follow."
+      },
+      {
+        "type": "heading1",
+        "runs": [
+          {
+            "text": "Speakers"
+          }
+        ],
+        "text": "Speakers"
+      },
+      {
+        "type": "heading2",
+        "runs": [
+          {
+            "text": "ALINA NAZMEEVA"
+          }
+        ],
+        "text": "ALINA NAZMEEVA"
+      },
+      {
+        "type": "paragraph",
+        "runs": [
+          {
+            "text": "A media artist from Tatarstan, Alina investigates the material and cultural implications of technology through XR, AI, textiles, digital simulation, and gaming engines. She creates complex worlds that explore how emerging and established technologies shape ways of knowing, living, and becoming for both humans and non-humans. She is an Assistant Professor of Computation at the Illinois School of Architecture, with previous research residencies at the Canadian Centre for Architecture and Strelka Institute. Her work has been exhibited at the Venice Biennale of Architecture, FutureArts Seattle, Boston Cyberarts, and DA Z, among others.\n"
+          }
+        ],
+        "text": "A media artist from Tatarstan, Alina investigates the material and cultural implications of technology through XR, AI, textiles, digital simulation, and gaming engines. She creates complex worlds that explore how emerging and established technologies shape ways of knowing, living, and becoming for both humans and non-humans. She is an Assistant Professor of Computation at the Illinois School of Architecture, with previous research residencies at the Canadian Centre for Architecture and Strelka Institute. Her work has been exhibited at the Venice Biennale of Architecture, FutureArts Seattle, Boston Cyberarts, and DA Z, among others.\n"
+      },
+      {
+        "type": "heading2",
+        "runs": [
+          {
+            "text": "CARRIE SIJIA WANG\n"
+          }
+        ],
+        "text": "CARRIE SIJIA WANG\n"
+      },
+      {
+        "type": "paragraph",
+        "runs": [
+          {
+            "text": "A socially-engaged artist and educator, Carrie investigates the relationships between humans and machines, technology and power, and language and alienation. Working across interactive experiences, video, installation, and performance, she has presented work at the New Museum, Onassis Foundation, Rhizome, ACM SIGGRAPH, and A.I.R. Gallery. She is the creator of Whose AI?, a series of hands-on workshops designed for underserved youth to explore AI’s social implications. A 2024 fellow at Pioneer Works and a 2023 More Art fellow, Carrie also teaches at NYU.\n"
+          }
+        ],
+        "text": "A socially-engaged artist and educator, Carrie investigates the relationships between humans and machines, technology and power, and language and alienation. Working across interactive experiences, video, installation, and performance, she has presented work at the New Museum, Onassis Foundation, Rhizome, ACM SIGGRAPH, and A.I.R. Gallery. She is the creator of Whose AI?, a series of hands-on workshops designed for underserved youth to explore AI’s social implications. A 2024 fellow at Pioneer Works and a 2023 More Art fellow, Carrie also teaches at NYU.\n"
+      },
+      {
+        "type": "heading2",
+        "runs": [
+          {
+            "text": "SUTANUKA JASHU\n"
+          }
+        ],
+        "text": "SUTANUKA JASHU\n"
+      },
+      {
+        "type": "paragraph",
+        "runs": [
+          {
+            "text": "An artist and researcher from West Bengal, India, Sutanuka explores the intersection of art, culture, and technology through immersive installations that engage with contemporary issues. Her work has been presented at platforms such as Yaga Gathering (Lithuania), Medialab Matadero (Madrid), Cambridge Science Festival at Harvard University, and UAAD (New York), where she examined the relationship between history, AI, and ecological futures. Currently a Visiting Scholar at CAMLab, Harvard University, she continues to push creative boundaries, using art to inspire dialogue and reflection on the complexities of the modern world."
+          }
+        ],
+        "text": "An artist and researcher from West Bengal, India, Sutanuka explores the intersection of art, culture, and technology through immersive installations that engage with contemporary issues. Her work has been presented at platforms such as Yaga Gathering (Lithuania), Medialab Matadero (Madrid), Cambridge Science Festival at Harvard University, and UAAD (New York), where she examined the relationship between history, AI, and ecological futures. Currently a Visiting Scholar at CAMLab, Harvard University, she continues to push creative boundaries, using art to inspire dialogue and reflection on the complexities of the modern world."
       }
     ]
   },
@@ -1161,7 +1443,7 @@
     "category": "curation",
     "tag": "Performance",
     "description": "A two-day UAAD festival of live performance, virtual curation, artist talks, film, and workshops.",
-    "role": "Curatorial & Production Lead · Program Design · Visual Design · Marketing & PR",
+    "role": "Curator · Production Lead · Program Design · Visual Design · Marketing & PR",
     "venue": "G Gallery, New York / virtual",
     "date": "October 19–20, 2024",
     "introduction": "Organized for UAAD’s second anniversary, Jukebox of Dissonance brought a virtual exhibition together with two days of live performances, artist talks, discussions, film, and a workshop in New York. Its varied formats invited artists and audiences to meet across disciplines and imagine new connections between art, technology, and collective practice.",
@@ -1319,7 +1601,7 @@
     "category": "curation",
     "tag": "Virtual Curation",
     "description": "An interactive web-based curatorial project mapping possible worlds across social, technological, and ecological intersections.",
-    "role": "Curatorial & Production Lead · Editor · 3D Design · Marketing & PR",
+    "role": "Co-Curator · Co-Editor · 3D Design · Marketing & PR",
     "venue": "UAAD website",
     "date": "June 15, 2024",
     "introduction": "Drawing inspiration from Deleuze and Guattari‘s concept of the rhizome, the ”Matrix of the Not-Yet“ resists traditional hierarchical models, opting for a decentralized, non-linear web of visions for the future. We featured 20 groups of artists, sharing their thoughts, ideas, and works. Our editorial project promotes a mapping practice that captures the fluid potentialities of spaces and ideas, envisioning ”worlds-to-come“ within various social, technological, cultural, and ecological intersections.",
@@ -1346,6 +1628,10 @@
       {
         "heading": "Artists",
         "names": "Adam Bialek, Amy Yoshitsu, Andy DiLallo, Ben Gasta, Cao Shu, Cezar Mocan, Dion Nataraja Ekaterina Golovko, Elena Aya Bundurakis, Huanzhe Hu, lbuki Kuramochi, Ke Peng, Luca Lee, Margaret Noble, Marina Orlova, Mu Tuan, Nic Pehkonen, Rahul Juneja, Yiou Wang, Zhou Zhou"
+      },
+      {
+        "heading": "Curators & Editors",
+        "names": "Amy Xiaofan Jiang, Thomas Mao"
       }
     ]
   },
@@ -1458,7 +1744,7 @@
     "category": "curation",
     "tag": "Virtual Curation",
     "description": "A virtual exhibition reconsidering our relationships with living and non-living entities.",
-    "role": "Curatorial & Production Lead · Marketing & PR",
+    "role": "Curatorial & Production Lead · 3D Design Lead · Visual Design · Marketing & PR",
     "venue": "New Art City (virtual)",
     "date": "March 23, 2023 – present",
     "introduction": "Our lives are shaped by the ties that bind us to the world around us. These ties weave networks of relationships that make up our narratives and help us navigate the complexities of our planet. UAAD invites you to explore these connections with Ties That Cannot Be Unbound, an online exhibition that discusses the interconnectedness of spirituality and physicality, the blurred boundaries between the living and the non-living, and the ties between our bodies and the environment. Featuring outstanding works in sound, image, film, and interaction, this exhibition responds to the question: what kinds of ties are impossible to unbind? Join us on a journey of self-discovery and collective action towards a more sustainable and harmonious future.",
