@@ -36,5 +36,8 @@
     "instagram": "https://www.instagram.com/amyjiang517/",
     "email": "mailto:amyjiang517@gmail.com",
     "linkedin": "https://www.linkedin.com/in/xiaofan-jiang/"
-  }
+  },
+  "nowMode": "auto",
+  "fallbackHeading": "Recent work",
+  "evergreenItems": []
 }

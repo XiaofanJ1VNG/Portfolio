@@ -4,34 +4,39 @@
     "title": "What Kinds of Relations Are We Rehearsing When We Build Worlds Together?",
     "description": "This essay is adapted from a talk I gave on May 30, 2026, as part of the Synthetic Narrative event at DVAA in Narrowsburg, New York.",
     "credit": "Writer",
-    "url": "https://uaad.art/story.html?slug=what-kinds-of-relations-are-we-rehearsing-when-we-build-worlds-together"
+    "url": "https://uaad.art/story.html?slug=what-kinds-of-relations-are-we-rehearsing-when-we-build-worlds-together",
+    "platform": "UAAD"
   },
   {
     "year": "2025",
     "title": "Worlds Unfolding",
     "description": "Ideas and prompts for making virtual worlds as spaces of care, imagination, and collective possibility.",
     "credit": "Editor & Designer · ISSN 2996-038X",
-    "url": "https://uaad.metalabel.com/worlds-unfolding?variantId=1"
+    "url": "https://uaad.metalabel.com/worlds-unfolding?variantId=1",
+    "platform": "Metalabel"
   },
   {
     "year": "2026",
     "title": "TechnoMirage",
     "description": "An archive of the TechnoMirage series, bringing together exhibitions, talks, and artist interviews on the illusion of progress projected by AI.",
     "credit": "Lead Editor & Designer · ISSN 2996-038X",
-    "url": "https://neuromantics.metalabel.com/technomirage?variantId=1"
+    "url": "https://neuromantics.metalabel.com/technomirage?variantId=1",
+    "platform": "Metalabel"
   },
   {
     "year": "2024",
     "title": "Alt-Alterity",
     "description": "Art and interviews from the immersive virtual exhibition, edited by Amy Xiaofan Jiang.",
     "credit": "Editor · ISSN 3066-165X",
-    "url": "https://uaad.metalabel.com/alt-alterity"
+    "url": "https://uaad.metalabel.com/alt-alterity",
+    "platform": "Metalabel"
   },
   {
     "year": "2024",
     "title": "Matrix of the Not-Yet",
     "description": "An interactive publication mapping possible worlds through a decentralized network of artists.",
     "credit": "Co-Editor & Co-Designer · ISSN 2835-284X",
-    "url": "#project/matrix-of-the-not-yet"
+    "url": "#project/matrix-of-the-not-yet",
+    "platform": "UAAD"
   }
 ]

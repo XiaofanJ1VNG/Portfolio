@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portfolio Content Manager</title><link rel="stylesheet" href="/styles.css"></head><body>
+<aside class="sidebar"><a class="wordmark" href="/" aria-label="Portfolio content manager">AMY<span>CMS</span></a><div class="workspace">Amy Xiaofan Jiang<small>LOCAL PORTFOLIO</small></div>
+<nav aria-label="Content sections">
+<button data-panel="curation" aria-current="page"><span class="nav-symbol">▦</span> Curation <span id="count-curation" class="badge">–</span></button>
+<button data-panel="event"><span class="nav-symbol">▦</span> Event Production <span id="count-event" class="badge">–</span></button>
+<button data-panel="design"><span class="nav-symbol">▦</span> Design <span id="count-design" class="badge">–</span></button>
+<button data-panel="writing"><span class="nav-symbol">≡</span> Writing / Editing</button>
+<button data-panel="music"><span class="nav-symbol">♪</span> Music</button>
+<button data-panel="cv"><span class="nav-symbol">≡</span> CV</button>
+<button data-panel="home"><span class="nav-symbol">⌂</span> Home / Bio</button>
+<button data-panel="now"><span class="nav-symbol">◎</span> Up to Now & Contact</button>
+</nav><div class="sidebar-footer"><span class="local-dot"></span> Local only<br><small>Save here, then review and push via GitHub Desktop.</small><button id="reload" class="secondary">Reload files</button></div></aside>
+<main><header class="topbar"><div><p class="eyebrow">PORTFOLIO / WORKSPACE</p><h1>Content manager</h1></div><div class="top-actions"><button id="home-preview" class="secondary">Preview website ↗</button><button id="preview" class="secondary">Preview current ↗</button><button id="save" class="primary">Save locally</button></div></header>
+<div id="notice" class="notice" role="status" aria-live="polite">Opening your local repository…</div>
+<div id="layout" class="layout"><section id="library" class="library"><div class="section-heading"><div><p class="eyebrow">PROJECTS</p><h2 id="library-title">Curation</h2></div><button id="new" class="primary">+ New</button></div><label class="search-label">Search <input id="search" type="search" placeholder="Find a project"></label><div id="library-grid" class="card-grid portfolio-project-grid"></div></section><section id="editor" class="editor" aria-label="Content editor"></section></div></main><script src="/rich-content.js"></script><script src="/app.js"></script></body></html>

@@ -1,0 +1,33 @@
+name: Portfolio content checks
+on:
+  push:
+    branches: ['portfolio-content-manager-*', main]
+    paths: ['index.html','music.html','content/**','_content-manager/**','.github/workflows/portfolio-content-check.yml']
+  pull_request:
+    paths: ['index.html','music.html','content/**','_content-manager/**','.github/workflows/portfolio-content-check.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /content/
+            /_content-manager/
+            /index.html
+            /music.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test _content-manager/test.cjs
+      - name: Install browser-test dependency (CI only)
+        run: npm install --no-save --no-package-lock playwright@1.51.1
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: portfolio-playwright-1.51.1-ubuntu24
+      - run: npx playwright install chromium
+      - run: node _content-manager/browser-smoke.cjs
