@@ -67,3 +67,11 @@ test('public index remains the same hash-route entry with eight source JSON file
  for(const m of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi))if(!m[0].includes(' src='))assert.doesNotThrow(()=>new Function(m[1]));
  assert.doesNotThrow(()=>new Function(read('_content-manager/app.js')));
 });
+
+test('writing platforms are optional plain text and retain existing credits and URLs',t=>{
+ const {data}=lib.readState(root);assert.deepEqual(data.writing.map(x=>x.platform),['UAAD','Metalabel','Metalabel','Metalabel','UAAD']);
+ const dir=fixture(t),s=stage(t,dir),before=lib.readState(dir),req=request(before);
+ delete req.data.writing[0].platform;req.data.writing[1].platform='Another Platform';
+ const result=lib.save(dir,req,s);assert.equal(result.state.data.writing[0].platform,undefined);assert.equal(result.state.data.writing[1].credit,before.data.writing[1].credit);assert.equal(result.state.data.writing[1].url,before.data.writing[1].url);
+ const bad=request(result.state);bad.data.writing[0].platform='<b>Not plain text</b>';assert.throws(()=>lib.plan(dir,bad,s),/plain text/);
+});

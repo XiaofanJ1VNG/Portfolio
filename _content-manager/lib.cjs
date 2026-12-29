@@ -42,7 +42,7 @@ function validate(data){
    if(p.program!==undefined&&array(p.program,'Program').some(x=>typeof x!=='string'))throw Error(p.slug+': invalid program entry');
    if(p.participants!==undefined)for(const group of array(p.participants,'Participant groups')){object(group,'Participant group');required(group.heading,'Participant heading');if(typeof group.names!=='string')throw Error('Participant names must be text');}
  }
- for(const item of array(data.writing,'Writing')){required(item.title,'Writing title');required(item.year,'Writing year');checkURL(item.url,'Writing URL',{allowEmpty:false});}
+ for(const item of array(data.writing,'Writing')){required(item.title,'Writing title');required(item.year,'Writing year');if(item.platform!==undefined&&(typeof item.platform!=='string'||/[<>]/.test(item.platform)))throw Error('Writing platform must be plain text');checkURL(item.url,'Writing URL',{allowEmpty:false});}
  const music=object(data.music,'Music');checkURL(music.soundCloudUrl,'SoundCloud');assetPath(music.audioFile,'Music audio');for(const item of array(music.shows,'Shows')){required(item.title,'Show title');checkURL(item.url,'Show URL');if(!['Past','Upcoming'].includes(item.status))throw Error('Show status must be Past or Upcoming');}
  const cv=object(data.cv,'CV');for(const section of array(cv.sections,'CV sections')){required(section.title,'CV section title');for(const item of array(section.items,'CV items'))required(item.title,'CV item title');}
  const home=object(data.home,'Home');required(home.name,'Name');array(home.roles,'Roles');assetPath(home.portraitRed,'Red portrait');assetPath(home.portraitNeutral,'Neutral portrait');attr(home.portraitAlt,'Portrait alt text');
