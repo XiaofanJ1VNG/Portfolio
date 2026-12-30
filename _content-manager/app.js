@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $=id=>document.getElementById(id),clone=v=>JSON.parse(JSON.stringify(v));
-const PROJECTS=['curation','event','design'],LABELS={curation:'Curation',event:'Event Production',design:'Design',writing:'Writing / Editing',music:'Music',cv:'CV',home:'Home / Bio',now:'What I Bring to a Project & Contact'};
+const PROJECTS=['curation','event','design'],LABELS={curation:'Curation',event:'Event Production',design:'Design',writing:'Writing / Editing',music:'Music',cv:'CV',home:'Home / Bio',now:'What I Bring & Contact'};
 const S={boot:null,data:null,panel:'curation',selected:null,dirty:false,busy:false,deleted:new Set(),locked:new WeakSet(),manualSlug:new WeakSet(),publishedRecords:new WeakSet(),drag:null};
 const visibleURL=value=>{if(typeof value!=='string'||!value)return null;if(/^https?:\/\//i.test(value))return value;if(value.startsWith('images/')||/^amy-(portrait|music-preview)/.test(value))return '/preview/'+value.split('/').map(encodeURIComponent).join('/');return null;};
 function node(tag,props={},children=[]){
@@ -630,22 +630,9 @@ function sectionEditor(key){
  if(key==='cv'){return [group('Introduction',richEditor('CV introduction',obj,'introduction')),group('CV sections',arrayEditor(obj,'sections','Section',section=>[prop('Title',section,'title'),...arrayEditor(section,'items','Entry',item=>[prop('Date',item,'date'),prop('Title',item,'title'),prop('Role',item,'role',{multiline:true,rows:3}),prop('Place',item,'place')],()=>({date:'',title:'',role:'',place:''}))],()=>({title:'',items:[]}))),extra];}
  if(key==='home'){const fake={slug:'home'};return [group('Name & practice',[prop('Name',obj,'name'),prop('Foreground heading',obj,'foregroundHeading'),...roleEditor(obj),prop('Throughline heading',obj,'throughlineHeading'),...richEditor('Throughline',obj,'throughline'),prop('Bio heading',obj,'bioHeading'),...richEditor('Bio',obj,'bio')]),group('Portraits',[prop('Red portrait path',obj,'portraitRed'),assetPreview(obj.portraitRed),uploadControl(fake,'home','portrait','Upload red portrait',m=>{obj.portraitRed=m.path;}),prop('Neutral portrait path',obj,'portraitNeutral'),assetPreview(obj.portraitNeutral),uploadControl(fake,'home','portrait','Upload neutral portrait',m=>{obj.portraitNeutral=m.path;}),prop('Portrait alternative text',obj,'portraitAlt')]),extra];}
  if(key==='now'){
-  const open=PortfolioOpenTo.read(obj),items=Array.isArray(obj.opportunities)?obj.opportunities:open.items;
-  const commit=()=>{obj.opportunities=items;dirty();};
-  const edit=(label,item,key,opts={})=>field(label,item[key],v=>{item[key]=v;commit();},opts);
-  const cards=items.map((item,index)=>{
-    const remove=button('Remove',()=>{items.splice(index,1);commit();rerender();},'danger');remove.setAttribute('aria-label','Remove opportunity');
-    const links=Array.isArray(item.links)?item.links:[{label:item.cta||'',url:item.url||''}];
-    const commitLinks=()=>{item.links=links;commit();};
-    const linkRows=links.map((link,i)=>{
-      const controls=[field('CTA label',link.label,v=>{link.label=v;commitLinks();}),field('Link (portfolio hash or URL)',link.url,v=>{link.url=v;commitLinks();})];
-      const removeLink=button('Remove link',()=>{links.splice(i,1);commitLinks();rerender();},'danger');removeLink.setAttribute('aria-label','Remove link');
-      return reorderDrag(nested('Link '+(i+1),[row(...controls)],[removeLink]),links,i,()=>{commitLinks();rerender();});
-    });
-    return reorderDrag(nested('Opportunity '+(index+1),[edit('Title',item,'title'),edit('Description',item,'description',{multiline:true,rows:6}),...linkRows,button('+ Add link',()=>{links.push({label:'',url:''});commitLinks();rerender();},'secondary')],[remove]),items,index,()=>{commit();rerender();});
-  });
-  const opportunities=[field('Section heading',open.heading,v=>put(obj,'openToHeading',v)),node('div',{class:'section-list'},cards),button('+ Add opportunity',()=>{items.push({title:'',description:'',links:[{label:'',url:''}]});commit();rerender();},'secondary')];
-  return [group('Currently',[prop('Heading',obj,'currentlyHeading'),...arrayEditor(obj,'positions','Position',item=>[prop('Text before link',item,'before'),prop('Link name',item,'name'),prop('URL',item,'url')],()=>({before:'',name:'',url:''}))]),group('What I Bring to a Project',opportunities,'Edit or reorder these evergreen opportunities. No dated activity, performances or automatic fallback. Remove all opportunities to hide the section.'),group('Contact',[prop('Instagram',obj.contact,'instagram'),prop('Email (mailto:)',obj.contact,'email'),prop('LinkedIn',obj.contact,'linkedin')]),extra];
+  const open=PortfolioOpenTo.read(obj);
+  const positioning=[field('Section heading',open.heading,v=>put(obj,'openToHeading',v)),field('Description',open.text,v=>put(obj,'positioningText',v),{multiline:true,rows:10,hint:'Write one or more paragraphs. Leave empty to hide this section.'})];
+  return [group('Currently',[prop('Heading',obj,'currentlyHeading'),...arrayEditor(obj,'positions','Position',item=>[prop('Text before link',item,'before'),prop('Link name',item,'name'),prop('URL',item,'url')],()=>({before:'',name:'',url:''}))]),group('What I Bring',positioning,'The portrait is managed in Home / Bio.'),group('Contact',[prop('Instagram',obj.contact,'instagram'),prop('Email (mailto:)',obj.contact,'email'),prop('LinkedIn',obj.contact,'linkedin')]),extra];
  }
  return [extra];
 }

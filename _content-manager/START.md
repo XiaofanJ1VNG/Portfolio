@@ -8,8 +8,8 @@
 ### What the editor covers
 Curation, Event Production and Design project cards and covers; stable URL slugs; existing display dates/years; searchable tags and ordered cards; short and full copy; participants and program; gallery photos/videos with existing paths and metadata; Writing / Editing; Music bio/audio/shows; CV sections and entries; Home bio/roles/portraits; current positions, homepage opportunities and contact links. All eight existing JSON formats remain intact. Text that previously supported inline HTML can be formatted safely in a single editor (bold/italic/underline); gallery handles media rather than changing the public layout. Advanced JSON preserves additional fields. Drag grips show an insertion line, and focused grips support arrow keys.
 
-### Homepage opportunities
-What I Bring to a Project manages the homepage's "What I Bring to a Project" section. It starts with one integrated creative commissions statement and links to Curation, Event Production, and Design. Edit its title, description, and CTA links, drag to reorder, or remove all items to hide the section. Old dated entries and performance records remain preserved in the original data but are no longer displayed or used as fallback.
+### Homepage positioning
+What I Bring manages the first-person positioning heading and description. The portrait is managed under Home / Bio; public Bio follows as standalone selectable text. Old dated entries, opportunity titles and CTA links remain archived in the original data but are not displayed. Edit the heading and paragraphs, or clear the description to hide the positioning section.
 
 ### Audit and implementation
 - Eight JSON source files, 29 project records and five writing/publication records; the original hash routes, media URLs, authored dates, ordering and public visual styling are preserved. The homepage opportunity section is independently editable.

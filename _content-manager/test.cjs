@@ -34,15 +34,17 @@ test('unsafe markup, URL, media paths and unknown routes rejected; staged upload
  assert.equal(lib.readState(dir).revision,before.revision);assert.equal(fs.existsSync(path.join(dir,upload.path)),false);assert.ok(s.files.has(upload.path));
  const saved=lib.save(dir,req,s);assert.deepEqual(saved.uploaded,[upload.path]);assert.ok(fs.existsSync(path.join(dir,upload.path)));
 });
-test('evergreen Open To defaults ignore all historical activity and explicit empty list stays empty',t=>{
- const data=makeData(),old=clone(data.now),expected=['From concept to execution'];
- assert.equal(now.read(data.now).heading,'What I Bring to a Project');const defaults=now.read(data.now).items;assert.deepEqual(defaults.map(i=>i.title),expected);assert.deepEqual(defaults[0].links.map(link=>link.url),['#curation','#event','#design']);assert.match(defaults[0].description,/nine years of international design and consulting experience/);assert.match(defaults[0].description,/nearly five years of building UAAD in New York/);const authored={title:'Existing opportunity',description:'Authored text',cta:'Read',url:'#music'};assert.deepEqual(now.read({...data.now,opportunities:[authored]}).items,[authored]);defaults[0].links[0].label='Changed';assert.notEqual(now.read(data.now).items[0].links[0].label,'Changed');
- assert.deepEqual(now.read({...data.now,nowItems:[],evergreenItems:[],nowMode:'manual'}).items.map(i=>i.title),expected);
- assert.deepEqual(now.read({...data.now,opportunities:[]}).items,[]);assert.deepEqual(data.now,old);
+test('positioning defaults preserve old descriptions, ignore activity, and keep explicit blank text',t=>{
+ const data=makeData(),old=clone(data.now),defaults=now.read(data.now);
+ assert.equal(defaults.heading,'What I Bring');assert.match(defaults.text,/I help brands and cultural organizations develop and deliver creative projects/);assert.match(defaults.text,/nine years of international design and consulting experience/);assert.match(defaults.text,/nearly five years of building UAAD in New York/);
+ assert.deepEqual(now.read({...data.now,nowItems:[],evergreenItems:[],nowMode:'manual'}),defaults);
+ const authored=[{title:'Old heading',description:'Authored paragraph',cta:'Read',url:'#music'},{title:'Another',description:'Second paragraph',cta:'Read',url:'#design'}];
+ assert.equal(now.read({...data.now,opportunities:authored}).text,'Authored paragraph\n\nSecond paragraph');
+ assert.equal(now.read({...data.now,opportunities:authored,positioningText:''}).text,'');assert.equal(now.read({...data.now,opportunities:[]}).text,'');assert.deepEqual(data.now,old);
  const dir=fixture(t),s=stage(t,dir),before=lib.readState(dir),req=request(before);
- req.data.now.openToHeading='Edited Open To';req.data.now.opportunities=now.read(req.data.now).items.slice().reverse();req.data.now.opportunities[0].description='Edited copy';
- const result=lib.save(dir,req,s);assert.equal(now.read(result.state.data.now).heading,'Edited Open To');assert.equal(now.read(result.state.data.now).items[0].description,'Edited copy');assert.deepEqual(result.state.data.now.nowItems,before.data.now.nowItems);assert.deepEqual(result.state.data.now.contact,before.data.now.contact);
- const bad=request(result.state);bad.data.now.opportunities[0].links[0].url='javascript:alert(1)';assert.throws(()=>lib.plan(dir,bad,s),/invalid link/);
+ req.data.now.openToHeading='Edited heading';req.data.now.positioningText='Edited description';req.data.now.opportunities=authored;
+ const result=lib.save(dir,req,s);assert.deepEqual(now.read(result.state.data.now),{heading:'Edited heading',text:'Edited description'});assert.deepEqual(result.state.data.now.opportunities,authored);assert.deepEqual(result.state.data.now.nowItems,before.data.now.nowItems);assert.deepEqual(result.state.data.now.contact,before.data.now.contact);
+ const bad=request(result.state);bad.data.now.positioningText='<b>Unsafe markup</b>';assert.throws(()=>lib.plan(dir,bad,s),/plain text/);
 });
 test('local HTTP entry point, preview isolation, host/origin/CSRF, and media upload',async t=>{
  const dir=fixture(t),{server}=createServer(dir,{port:0});await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));t.after(()=>new Promise(resolve=>server.close(resolve)));
