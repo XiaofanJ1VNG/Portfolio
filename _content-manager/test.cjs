@@ -100,7 +100,7 @@ test('structured project body preserves legacy descriptions, supports inline med
 
 test('role offerings default by legacy title, preserve throughline, and survive rename/reorder',t=>{
  const roles=require('../content/role-data.js'),data=makeData(),beforeHome=clone(data.home),defaults=roles.read(data.home);
- assert.equal(defaults.length,4);assert.equal(defaults[0].format,'list');assert.match(defaults[0].content,/Curatorial concept/);assert.equal(defaults[3].format,'prose');assert.match(defaults[3].content,/live flute/);assert.deepEqual(data.home,beforeHome);
+ assert.equal(defaults.length,4);assert.ok(defaults.every(item=>item.format==='prose'));assert.match(defaults[0].content,/I develop concepts, programs and experiences/);assert.equal(defaults[3].format,'prose');assert.match(defaults[3].content,/live flute/);assert.deepEqual(data.home,beforeHome);
  const dir=fixture(t),s=stage(t,dir),before=lib.readState(dir),req=request(before);
  const items=roles.read(req.data.home);const musician=items.pop();musician.title='Sound Artist';items.unshift(musician);
  req.data.home.roleOfferings=items;req.data.home.roles=items.map(i=>i.title);

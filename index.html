@@ -267,7 +267,7 @@ body.theme-neutral{background:#FFF6F0;color:#111111}
 
 /* Same role typography, with keyboard/touch friendly disclosure. All panels share a reserved grid cell. */
 .life-roles .role-trigger{font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;border:0;background:none;padding:0;margin:0;display:block;text-align:left;cursor:pointer;max-width:100%}.life-roles .role-trigger:hover,.life-roles .role-trigger.active{text-decoration:underline;text-underline-offset:.13em;text-decoration-thickness:1px}.life-roles .role-trigger:focus-visible{outline:1px solid currentColor;outline-offset:4px}
-.role-offering-stack{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}.role-offering-panel{grid-area:1/1;visibility:hidden;pointer-events:none;min-width:0}.role-offering-panel.active{visibility:visible;pointer-events:auto}.role-offering-panel p{margin:0;white-space:pre-line;overflow-wrap:anywhere}.role-offering-panel ul{margin:0;padding-left:1.2em;line-height:1.45}.role-offering-panel li{padding-left:.12em;margin:0 0 .3em;overflow-wrap:anywhere}.role-offering-panel li:last-child{margin-bottom:0}
+.role-offering-stack{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}.role-offering-panel{grid-area:1/1;visibility:hidden;pointer-events:none;min-width:0}.role-offering-panel.active{visibility:visible;pointer-events:auto}.role-offering-panel p{margin:0;white-space:pre-line;overflow-wrap:anywhere}.role-offering-panel p+p{margin-top:.8em}.role-offering-panel ul{margin:0;padding-left:1.2em;line-height:1.45}.role-offering-panel li{padding-left:.12em;margin:0 0 .3em;overflow-wrap:anywhere}.role-offering-panel li:last-child{margin-bottom:0}
 @media(max-width:760px){.role-offering-panel ul{line-height:1.4}}
 
 .open-to-description{min-width:0}.open-to-description p+p{margin-top:1em}.open-to-links{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline}.open-to-row.integrated{grid-template-columns:minmax(145px,1fr) minmax(0,2.6fr);gap:13px 24px}.open-to-row.integrated .open-to-links{grid-column:2}.open-to-row.integrated .open-to-description p{font-size:clamp(.98rem,1.35vw,1.15rem);line-height:1.55}.open-to-row .open-to-links .open-to-link{grid-column:auto;white-space:normal}
@@ -407,9 +407,8 @@ function renderRoleOfferings(home){
  }
  homeRoles.forEach((role,index)=>{
    const panel=document.createElement('div');panel.className='role-offering-panel';panel.id='role-offering-'+index;
-   if(role.format==='list'){
-     const ul=document.createElement('ul');String(role.content||'').split(/\r?\n/).filter(line=>line.trim()).forEach(line=>{const li=document.createElement('li');li.textContent=line;ul.append(li);});panel.append(ul);
-   }else{const p=document.createElement('p');p.textContent=role.content||'';panel.append(p);}
+   // All offerings display as prose, including earlier saved line-separated service text.
+   String(role.content||'').split(/\r?\n\s*\r?\n/).forEach(text=>{const p=document.createElement('p');p.textContent=text;panel.append(p);});
    stack.append(panel);panels.push(panel);
    const button=document.createElement('button');button.className='role-trigger';button.type='button';button.textContent=role.title;button.setAttribute('aria-controls',panel.id);button.setAttribute('aria-expanded','false');
    button.addEventListener('pointerenter',event=>{if(event.pointerType==='touch')return;hovered=index;update();});

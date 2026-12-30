@@ -619,7 +619,7 @@ function roleEditor(home){
  const cards=items.map((item,index)=>{
    const edit=(label,key,opts={})=>field(label,item[key],v=>{item[key]=v;commit();},opts);
    const remove=button('Remove',()=>{items.splice(index,1);commit();rerender();},'danger');remove.setAttribute('aria-label','Remove role');
-   return reorderDrag(nested('Role '+(index+1),[edit('Role title','title'),choice('Offering format',item.format,[['list','Service bullets (one per line)'],['prose','Short prose']],value=>{item.format=value;commit();}),edit('What I offer','content',{multiline:true,rows:6,hint:'For bullets, enter one service per line.'})],[remove]),items,index,()=>{commit();rerender();});
+   return reorderDrag(nested('Role '+(index+1),[edit('Role title','title'),edit('What I offer','content',{multiline:true,rows:6,hint:'Write as one or more short paragraphs.'})],[remove]),items,index,()=>{commit();rerender();});
  });
  return [node('div',{class:'section-list'},cards),button('+ Add role',()=>{items.push({id:'role-'+crypto.randomUUID(),title:'',format:'prose',content:''});commit();rerender();},'secondary')];
 }
