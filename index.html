@@ -31,12 +31,12 @@
 .nav-main::before,.nav-plain::before,.nav-sub::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#a9ffa0;filter:blur(12px);opacity:0;transform:scale(.94);transition:opacity .4s ease,filter .4s ease,transform .4s ease;pointer-events:none}
 .nav-main:hover::before,.nav-plain:hover::before,.nav-sub:hover::before{opacity:1;filter:blur(0);transform:scale(1)}
 .sidebar .nav-main:hover:not(.active),.sidebar .nav-plain:hover:not(.active),.sidebar .nav-sub:hover:not(.active){background:transparent}
-.motion-ready .project,.motion-ready .music-row,.motion-ready .cv-item,.motion-ready .program-list li,.motion-ready .participants-group,.motion-ready .section-title,.motion-ready .detail-fields,.motion-ready .detail-section,.motion-ready .roles span{opacity:0;transform:translateY(22px);filter:blur(5px);transition:opacity .65s ease-out,transform .7s cubic-bezier(.2,.7,.2,1),filter .65s ease-out;transition-delay:var(--reveal-delay,0ms)}
+.motion-ready .project,.motion-ready .music-row,.motion-ready .cv-item,.motion-ready .program-list li,.motion-ready .participants-group,.motion-ready .section-title,.motion-ready .detail-fields,.motion-ready .detail-section,.motion-ready .role-trigger{opacity:0;transform:translateY(22px);filter:blur(5px);transition:opacity .65s ease-out,transform .7s cubic-bezier(.2,.7,.2,1),filter .65s ease-out;transition-delay:var(--reveal-delay,0ms)}
 .motion-ready .is-visible{opacity:1;transform:translateY(0);filter:blur(0)}
 .preview.visible{animation:preview-arrive .52s cubic-bezier(.2,.7,.2,1) both}.preview-image-arrive{animation:image-arrive .5s ease-out both}
 @keyframes preview-arrive{from{opacity:0;transform:translateY(10px);filter:blur(15px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 @keyframes image-arrive{from{opacity:.45;filter:blur(12px)}to{opacity:1;filter:blur(0)}}
-@media(prefers-reduced-motion:reduce){.content::before{transform:translate3d(-50%,-50%,0)}.nav-group .nav-sublist,.nav-group.expanded .nav-sublist,.nav-main,.nav-plain,.nav-sub,.nav-main::before,.nav-plain::before,.nav-sub::before,.motion-ready .project,.motion-ready .music-row,.motion-ready .cv-item,.motion-ready .program-list li,.motion-ready .participants-group,.motion-ready .section-title,.motion-ready .detail-fields,.motion-ready .detail-section,.motion-ready .roles span{transition:none;transition-delay:0ms}.motion-ready .project,.motion-ready .music-row,.motion-ready .cv-item,.motion-ready .program-list li,.motion-ready .participants-group,.motion-ready .section-title,.motion-ready .detail-fields,.motion-ready .detail-section,.motion-ready .roles span{opacity:1;transform:none;filter:none}.preview.visible,.preview-image-arrive{animation:none}}
+@media(prefers-reduced-motion:reduce){.content::before{transform:translate3d(-50%,-50%,0)}.nav-group .nav-sublist,.nav-group.expanded .nav-sublist,.nav-main,.nav-plain,.nav-sub,.nav-main::before,.nav-plain::before,.nav-sub::before,.motion-ready .project,.motion-ready .music-row,.motion-ready .cv-item,.motion-ready .program-list li,.motion-ready .participants-group,.motion-ready .section-title,.motion-ready .detail-fields,.motion-ready .detail-section,.motion-ready .role-trigger{transition:none;transition-delay:0ms}.motion-ready .project,.motion-ready .music-row,.motion-ready .cv-item,.motion-ready .program-list li,.motion-ready .participants-group,.motion-ready .section-title,.motion-ready .detail-fields,.motion-ready .detail-section,.motion-ready .role-trigger{opacity:1;transform:none;filter:none}.preview.visible,.preview-image-arrive{animation:none}}
 
 /* Longer accordion timing and pill-shaped soft green light. */
 .nav-group .nav-sublist{transition:max-height .8s cubic-bezier(.22,1,.36,1),opacity .6s ease,transform .8s cubic-bezier(.22,1,.36,1),visibility 0s linear .8s,margin .8s ease}
@@ -47,7 +47,7 @@
 .nav-main.active::before,.nav-sub.active::before,.nav-plain.active::before{opacity:.8;filter:blur(10px);transform:scale(1)}
 .sidebar .nav-main.active,.sidebar .nav-sub.active,.sidebar .nav-plain.active{background:transparent}
 /* Every reveal moves down into place, including the About heading and bio. */
-.motion-ready .project,.motion-ready .music-row,.motion-ready .cv-item,.motion-ready .program-list li,.motion-ready .participants-group,.motion-ready .section-title,.motion-ready .detail-fields,.motion-ready .detail-section,.motion-ready .roles span,.motion-ready .home .eyebrow,.motion-ready .home .page-title,.motion-ready .home .bio{transform:translateY(-22px)}
+.motion-ready .project,.motion-ready .music-row,.motion-ready .cv-item,.motion-ready .program-list li,.motion-ready .participants-group,.motion-ready .section-title,.motion-ready .detail-fields,.motion-ready .detail-section,.motion-ready .role-trigger,.motion-ready .home .eyebrow,.motion-ready .home .page-title,.motion-ready .home .bio{transform:translateY(-22px)}
 .motion-ready .home .eyebrow,.motion-ready .home .page-title,.motion-ready .home .bio{opacity:0;filter:blur(5px);transition:opacity .65s ease-out,transform .7s cubic-bezier(.2,.7,.2,1),filter .65s ease-out;transition-delay:var(--reveal-delay,0ms)}
 .motion-ready .is-visible,.motion-ready .home .is-visible{transform:translateY(0);opacity:1;filter:blur(0)}
 .music-hero{min-height:calc(100dvh - 54px);display:flex;flex-direction:column}.music-hero .music-bio{margin-bottom:24px}.music-hero .music-link{align-self:flex-start;margin:0}.music-player-area{flex:1;min-height:170px;display:flex;align-items:center}.audio-player{width:100%;display:flex;align-items:center;gap:26px;border-top:1px solid #de0c00;border-bottom:1px solid #de0c00;padding:18px 0}.audio-toggle{width:46px;height:46px;flex:none;border:1px solid #de0c00;border-radius:50%;background:transparent;cursor:pointer;font-size:1rem}.audio-toggle:hover{background:#a9ffa0}.audio-track{min-width:0;flex:1}.audio-title{display:block;font-size:.88rem;margin-bottom:10px}.audio-seek{display:block;width:100%;height:20px;margin:0;cursor:pointer;appearance:none;background:transparent}.audio-seek::-webkit-slider-runnable-track{height:2px;background:linear-gradient(to right,#de0c00 0%,#de0c00 var(--progress,0%),#e6909b var(--progress,0%),#e6909b 100%)}.audio-seek::-moz-range-track{height:2px;background:#e6909b}.audio-seek::-moz-range-progress{height:2px;background:#de0c00}.audio-seek::-webkit-slider-thumb{appearance:none;height:12px;width:12px;border:0;border-radius:50%;background:#de0c00;margin-top:-5px}.audio-seek::-moz-range-thumb{height:12px;width:12px;border:0;border-radius:50%;background:#de0c00}.audio-times{display:flex;justify-content:space-between;font-size:.75rem}.music-hero+.music-group{margin-top:38px}.music-booking{margin:0;padding:14px 0;font-size:1rem;line-height:1.5}.music-booking a{text-decoration:underline;text-underline-offset:3px}
@@ -264,6 +264,11 @@ body.theme-neutral{background:#FFF6F0;color:#111111}
 .open-to-list{margin-top:28px}.open-to-row{display:grid;grid-template-columns:minmax(140px,1fr) minmax(0,1.7fr) auto;gap:24px;align-items:baseline;border-bottom:1px solid #e6909b;padding:20px 0 22px}.open-to-row h3{font-weight:500;font-size:clamp(1.15rem,1.8vw,1.45rem);line-height:1.12;letter-spacing:-.03em;margin:0}.open-to-row p{font-size:clamp(.9rem,1.2vw,1.05rem);line-height:1.45;margin:0;overflow-wrap:anywhere}.open-to-link{font-size:.85rem;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.content .open-to-link:hover,.content .open-to-link:focus-visible{background:#a9ffa0;color:#de0c00;text-decoration:none}.theme-neutral .open-to-row{border-color:#a7a49d}.theme-neutral .content .open-to-link:hover,.theme-neutral .content .open-to-link:focus-visible{background:transparent;color:#111111!important;text-decoration:none}
 @media(max-width:1000px){.open-to-row{grid-template-columns:minmax(120px,1fr) minmax(0,1.7fr);gap:9px 18px}.open-to-link{grid-column:2;white-space:normal}}
 @media(max-width:760px){.open-to-row{grid-template-columns:minmax(0,1fr);gap:8px;padding:17px 0 20px}.open-to-link{grid-column:auto}}
+
+/* Same role typography, with keyboard/touch friendly disclosure. All panels share a reserved grid cell. */
+.life-roles .role-trigger{font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;border:0;background:none;padding:0;margin:0;display:block;text-align:left;cursor:pointer;max-width:100%}.life-roles .role-trigger:hover,.life-roles .role-trigger.active{text-decoration:underline;text-underline-offset:.13em;text-decoration-thickness:1px}.life-roles .role-trigger:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+.role-offering-stack{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}.role-offering-panel{grid-area:1/1;visibility:hidden;pointer-events:none;min-width:0}.role-offering-panel.active{visibility:visible;pointer-events:auto}.role-offering-panel p{margin:0;white-space:pre-line;overflow-wrap:anywhere}.role-offering-panel ul{margin:0;padding-left:1.2em;line-height:1.45}.role-offering-panel li{padding-left:.12em;margin:0 0 .3em;overflow-wrap:anywhere}.role-offering-panel li:last-child{margin-bottom:0}
+@media(max-width:760px){.role-offering-panel ul{line-height:1.4}}
 </style></head>
 <body>
   <div class="layout">
@@ -328,6 +333,7 @@ body.theme-neutral{background:#FFF6F0;color:#111111}
   <p class="lightbox-credit" hidden></p>
 </dialog>
 <script src="content/now-data.js"></script>
+<script src="content/role-data.js"></script>
 <script src="content/rich-content.js"></script>
 <script>
 // Content is maintained in dist/content/*.json. See README.md for each file's purpose.
@@ -353,7 +359,7 @@ async function loadContent(){
   cvIntro=cv.introduction;
   homeData=home;
   bio=home.bio;
-  homeRoles=home.roles;
+  homeRoles=PortfolioRoles.read(home);
   throughline=home.throughline;
   portraitRed=home.portraitRed;
   portraitNeutral=home.portraitNeutral;
@@ -384,6 +390,38 @@ function go(view,filter){location.hash=filter?'#'+view+'/'+encodeURIComponent(fi
 let collapsedGroup=null;
 document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{const view=button.dataset.view,filter=button.dataset.filter||null;if(button.classList.contains('nav-main')){const current=targetFromHash(),active=current.project?current.project.category:current.view;collapsedGroup=active===view?(collapsedGroup===view?null:view):null}else collapsedGroup=null;go(view,filter)}));
 document.querySelector('.brand').addEventListener('click',closeMenu);
+function renderRoleOfferings(home){
+ const list=home.querySelector('.life-roles'),stack=home.querySelector('.role-offering-stack'),heading=home.querySelector('.throughline-phase h2');
+ const originalHeading=homeData.throughlineHeading||'Throughline';
+ const fallback=document.createElement('div');fallback.className='role-offering-panel role-throughline';fallback.id='role-throughline';const copy=document.createElement('p');PortfolioRichContent.renderInline(copy,{html:throughline});fallback.append(copy);stack.append(fallback);
+ const panels=[],buttons=[];let hovered=null,focused=null,pinned=null,touch=false,suppressFocus=false;
+ function update(){
+   const index=hovered??focused??pinned;
+   const active=index!==null&&panels[index]&&String(homeRoles[index]?.content||'').trim()?index:null;
+   heading.textContent=active===null?originalHeading:'What I Offer';
+   fallback.classList.toggle('active',active===null);fallback.setAttribute('aria-hidden',String(active!==null));
+   panels.forEach((panel,i)=>{const shown=active===i;panel.classList.toggle('active',shown);panel.setAttribute('aria-hidden',String(!shown));buttons[i].setAttribute('aria-expanded',String(shown));buttons[i].classList.toggle('active',shown);});
+ }
+ homeRoles.forEach((role,index)=>{
+   const panel=document.createElement('div');panel.className='role-offering-panel';panel.id='role-offering-'+index;
+   if(role.format==='list'){
+     const ul=document.createElement('ul');String(role.content||'').split(/\r?\n/).filter(line=>line.trim()).forEach(line=>{const li=document.createElement('li');li.textContent=line;ul.append(li);});panel.append(ul);
+   }else{const p=document.createElement('p');p.textContent=role.content||'';panel.append(p);}
+   stack.append(panel);panels.push(panel);
+   const button=document.createElement('button');button.className='role-trigger';button.type='button';button.textContent=role.title;button.setAttribute('aria-controls',panel.id);button.setAttribute('aria-expanded','false');
+   button.addEventListener('pointerenter',event=>{if(event.pointerType==='touch')return;hovered=index;update();});
+   button.addEventListener('pointerleave',event=>{if(event.pointerType==='touch')return;hovered=null;update();});
+   button.addEventListener('pointerdown',event=>{touch=event.pointerType==='touch';});
+   button.addEventListener('focus',()=>{if(!touch&&!suppressFocus){focused=index;update();}suppressFocus=false;});
+   button.addEventListener('blur',()=>{focused=null;update();});
+   button.addEventListener('click',()=>{pinned=pinned===index?null:index;if(touch){focused=null;hovered=null;}update();});
+   button.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();focused=null;hovered=null;pinned=null;suppressFocus=true;update();}});
+   list.append(button);buttons.push(button);
+ });
+ home.addEventListener('click',event=>{if(!event.target.closest('.role-trigger,.role-offering-stack')){pinned=null;hovered=null;focused=null;update();}});
+ // The grid reserves the longest panel's height; switching content doesn't move the rest of the page.
+ update();
+}
 function renderOpenTo(home){
  if(!openTo.items.length)return;
  const section=document.createElement('section');section.className='open-to-section';
@@ -400,7 +438,7 @@ function renderOpenTo(home){
  section.append(list);home.append(section);
 }
 function render(){if(!dataReady)return;main.querySelector('audio')?.pause();main.classList.add('motion-ready');requestAnimationFrame(revealVisibleItems);const {view,filter,project}=targetFromHash();const activeView=project?project.category:view;document.title=(project?project.title:view==='home'?homeData.name:labels[view]|| (view==='cv'?'CV':view==='writing'?'Writing / Editing':'Music'))+' — Portfolio';document.querySelectorAll('[data-view]').forEach(button=>{const selected=button.dataset.view===activeView&&(button.dataset.filter||null)===filter;button.classList.toggle('active',selected || (button.classList.contains('nav-main') && button.dataset.view===activeView));if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});document.querySelectorAll('.nav-group').forEach(group=>{const expanded=group.querySelector('.nav-main').dataset.view===activeView&&collapsedGroup!==activeView;group.classList.toggle('expanded',expanded);group.querySelector('.nav-main').setAttribute('aria-expanded',String(expanded))});
-if(view==='home'){main.innerHTML='<section class="home"><p class="eyebrow">Home / Bio</p><h1 class="page-title">'+homeData.name+'</h1><div class="roles life-timeline" aria-label="Practice and throughline"><section class="life-phase"><h2>'+homeData.foregroundHeading+'</h2><div class="life-roles">'+homeRoles.map(role=>'<span>'+role+'</span>').join('')+'</div></section><section class="life-phase throughline-phase"><h2>'+homeData.throughlineHeading+'</h2><p class="throughline-copy">'+throughline+'</p></section></div><h2 class="section-title">'+homeData.bioHeading+'</h2><div class="home-about-grid"><img class="home-portrait" src="'+(document.body.classList.contains('theme-neutral')?portraitNeutral:portraitRed)+'" alt="'+homeData.portraitAlt+'" loading="eager" decoding="async"><div class="bio">'+bio+'</div></div></section>';renderOpenTo(main.querySelector('.home'));return}
+if(view==='home'){main.innerHTML='<section class="home"><p class="eyebrow">Home / Bio</p><h1 class="page-title">'+homeData.name+'</h1><div class="roles life-timeline" aria-label="Practice and throughline"><section class="life-phase"><h2>'+homeData.foregroundHeading+'</h2><div class="life-roles"></div></section><section class="life-phase throughline-phase"><h2>'+homeData.throughlineHeading+'</h2><div class="throughline-copy role-offering-stack"></div></section></div><h2 class="section-title">'+homeData.bioHeading+'</h2><div class="home-about-grid"><img class="home-portrait" src="'+(document.body.classList.contains('theme-neutral')?portraitNeutral:portraitRed)+'" alt="'+homeData.portraitAlt+'" loading="eager" decoding="async"><div class="bio">'+bio+'</div></div></section>';renderRoleOfferings(main.querySelector('.home'));renderOpenTo(main.querySelector('.home'));return}
 if(project){const fields=[['Role',project.role], project.category === 'design'
     ? ['Client', project.client]
     : ['Venue', project.venue],['Date',project.date]];
@@ -437,7 +475,7 @@ main.querySelectorAll('.project').forEach(row=>{const p=shown[Number(row.dataset
 function initMusicPlayer(){const root=main.querySelector('.audio-player'),audio=root.querySelector('audio'),toggle=root.querySelector('.audio-toggle'),seek=root.querySelector('.audio-seek'),progress=root.querySelector('.audio-progress');function sync(){const total=audio.duration||0;const ratio=total?Math.min(1,Math.max(0,audio.currentTime/total)):0;seek.value=Math.round(ratio*1000);progress.style.setProperty('--progress',(ratio*100).toFixed(2)+'%');progress.style.setProperty('--blur-radius',(ratio*40).toFixed(2)+'px')}toggle.addEventListener('click',async()=>{if(audio.paused){try{await audio.play()}catch{toggle.setAttribute('aria-label','Audio unavailable')}}else audio.pause()});audio.addEventListener('play',()=>{toggle.textContent='Ⅱ';toggle.setAttribute('aria-label','Pause audio')});audio.addEventListener('pause',()=>{toggle.textContent='▶︎';toggle.setAttribute('aria-label','Play audio')});audio.addEventListener('loadedmetadata',sync);audio.addEventListener('timeupdate',sync);audio.addEventListener('ended',sync);seek.addEventListener('input',()=>{if(audio.duration){audio.currentTime=Number(seek.value)/1000*audio.duration;sync()}})}
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 let revealObserver;
-function revealVisibleItems(){revealObserver?.disconnect();if(reducedMotion.matches)return;revealObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}})},{threshold:.08,rootMargin:'0px 0px -25px 0px'});main.querySelectorAll('.project,.music-row,.cv-item,.program-list li,.participants-group,.section-title,.detail-fields,.detail-section,.roles span,.life-phase h2,.throughline-copy,.home .eyebrow,.home .page-title,.home .home-portrait,.home .bio,.gallery-grid figure').forEach((item,index)=>{const homeSequence=item.closest('.home'),gallery=item.closest('.gallery-grid');item.style.setProperty('--reveal-delay',(gallery?Math.min(Array.prototype.indexOf.call(gallery.children,item),8)*95:homeSequence?Math.min(index,9)*95:Math.min(index%7,6)*65)+'ms');revealObserver.observe(item)})}
+function revealVisibleItems(){revealObserver?.disconnect();if(reducedMotion.matches)return;revealObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}})},{threshold:.08,rootMargin:'0px 0px -25px 0px'});main.querySelectorAll('.project,.music-row,.cv-item,.program-list li,.participants-group,.section-title,.detail-fields,.detail-section,.role-trigger,.life-phase h2,.throughline-copy,.home .eyebrow,.home .page-title,.home .home-portrait,.home .bio,.gallery-grid figure').forEach((item,index)=>{const homeSequence=item.closest('.home'),gallery=item.closest('.gallery-grid');item.style.setProperty('--reveal-delay',(gallery?Math.min(Array.prototype.indexOf.call(gallery.children,item),8)*95:homeSequence?Math.min(index,9)*95:Math.min(index%7,6)*65)+'ms');revealObserver.observe(item)})}
 if(!reducedMotion.matches){let desiredX=0,desiredY=0,followX=0,followY=0,blobX=0,blobY=0;let pointerActive=false;const content=document.querySelector('.content');window.addEventListener('pointermove',event=>{if(event.pointerType==='touch')return;pointerActive=true;desiredX=(event.clientX-innerWidth/2)*.48;desiredY=(event.clientY-innerHeight/2)*.48},{passive:true});document.addEventListener('pointerleave',()=>{pointerActive=false});function moveBlob(time){if(document.visibilityState==='visible'){const driftX=Math.sin(time/6300)*innerWidth*.08,driftY=Math.cos(time/8000)*innerHeight*.08;const targetX=pointerActive?desiredX:driftX,targetY=pointerActive?desiredY:driftY;followX+=(targetX-followX)*.038;followY+=(targetY-followY)*.038;blobX+=(followX-blobX)*.035;blobY+=(followY-blobY)*.035;content.style.setProperty('--blob-x',blobX.toFixed(1)+'px');content.style.setProperty('--blob-y',blobY.toFixed(1)+'px')}requestAnimationFrame(moveBlob)}requestAnimationFrame(moveBlob)}
 window.addEventListener('hashchange',()=>{render();if(dataReady&&targetFromHash().project)window.scrollTo({top:0,left:0,behavior:'instant'})});
 const galleryLightbox = document.getElementById('gallery-lightbox');

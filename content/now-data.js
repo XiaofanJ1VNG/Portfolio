@@ -3,9 +3,9 @@
 'use strict';
 const DEFAULT_HEADING='What I’m Open To';
 const DEFAULT_ITEMS=[
- {title:'Curatorial Partnerships',description:'Open to curating exhibitions and collaborating on artist-led or institutional initiatives.',url:'#curation',cta:'View curatorial projects'},
- {title:'Event Production',description:'Available for event production, from concept development and venue research to planning, team coordination and on-site execution.',url:'#event',cta:'View production projects'},
- {title:'Performance Bookings',description:'Open to bookings for live flute, electronic music and audiovisual performances.',url:'#music',cta:'Explore my music'}
+ {title:'Curatorial Partnerships',description:'Artist-led exhibitions, institutional collaborations and curatorial commissions.',url:'#curation',cta:'View curatorial projects'},
+ {title:'Event Production',description:'Product launches, cultural programs and creative gatherings.',url:'#event',cta:'View production projects'},
+ {title:'Performance Bookings',description:'Live audiovisual sets, experimental music programs and interdisciplinary collaborations.',url:'#music',cta:'Explore my music'}
 ];
 function read(config={}){
  const heading=typeof config.openToHeading==='string'?config.openToHeading:DEFAULT_HEADING;

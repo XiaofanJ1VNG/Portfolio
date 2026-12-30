@@ -97,3 +97,13 @@ test('structured project body preserves legacy descriptions, supports inline med
  const invalid=request(saved.state);invalid.data.curation[0].body[2].runs[1].link='javascript:alert(1)';assert.throws(()=>lib.plan(dir,invalid,s),/invalid link/);
  const invalidMedia=request(saved.state);invalidMedia.data.curation[0].body[4].src='images/../private.png';assert.throws(()=>lib.plan(dir,invalidMedia,s),/Unsafe path/);
 });
+
+test('role offerings default by legacy title, preserve throughline, and survive rename/reorder',t=>{
+ const roles=require('../content/role-data.js'),data=makeData(),beforeHome=clone(data.home),defaults=roles.read(data.home);
+ assert.equal(defaults.length,4);assert.equal(defaults[0].format,'list');assert.match(defaults[0].content,/Curatorial concept/);assert.equal(defaults[3].format,'prose');assert.match(defaults[3].content,/live flute/);assert.deepEqual(data.home,beforeHome);
+ const dir=fixture(t),s=stage(t,dir),before=lib.readState(dir),req=request(before);
+ const items=roles.read(req.data.home);const musician=items.pop();musician.title='Sound Artist';items.unshift(musician);
+ req.data.home.roleOfferings=items;req.data.home.roles=items.map(i=>i.title);
+ const saved=lib.save(dir,req,s);assert.equal(roles.read(saved.state.data.home)[0].id,musician.id);assert.equal(roles.read(saved.state.data.home)[0].title,'Sound Artist');assert.equal(roles.read(saved.state.data.home)[0].content,musician.content);assert.equal(saved.state.data.home.throughline,before.data.home.throughline);
+ const bad=request(saved.state);bad.data.home.roleOfferings[1].id=musician.id;assert.throws(()=>lib.plan(dir,bad,s),/IDs must be unique/);
+});
