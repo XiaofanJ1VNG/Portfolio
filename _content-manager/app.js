@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $=id=>document.getElementById(id),clone=v=>JSON.parse(JSON.stringify(v));
-const PROJECTS=['curation','event','design'],LABELS={curation:'Curation',event:'Event Production',design:'Design',writing:'Writing / Editing',music:'Music',cv:'CV',home:'Home / Bio',now:'What Sets Me Apart & Contact'};
+const PROJECTS=['curation','event','design'],LABELS={curation:'Curation',event:'Event Production',design:'Design',writing:'Writing / Editing',music:'Music',cv:'CV',home:'Home / Bio',now:'What I Bring to a Project & Contact'};
 const S={boot:null,data:null,panel:'curation',selected:null,dirty:false,busy:false,deleted:new Set(),locked:new WeakSet(),manualSlug:new WeakSet(),publishedRecords:new WeakSet(),drag:null};
 const visibleURL=value=>{if(typeof value!=='string'||!value)return null;if(/^https?:\/\//i.test(value))return value;if(value.startsWith('images/')||/^amy-(portrait|music-preview)/.test(value))return '/preview/'+value.split('/').map(encodeURIComponent).join('/');return null;};
 function node(tag,props={},children=[]){
@@ -645,7 +645,7 @@ function sectionEditor(key){
     return reorderDrag(nested('Opportunity '+(index+1),[edit('Title',item,'title'),edit('Description',item,'description',{multiline:true,rows:6}),...linkRows,button('+ Add link',()=>{links.push({label:'',url:''});commitLinks();rerender();},'secondary')],[remove]),items,index,()=>{commit();rerender();});
   });
   const opportunities=[field('Section heading',open.heading,v=>put(obj,'openToHeading',v)),node('div',{class:'section-list'},cards),button('+ Add opportunity',()=>{items.push({title:'',description:'',links:[{label:'',url:''}]});commit();rerender();},'secondary')];
-  return [group('Currently',[prop('Heading',obj,'currentlyHeading'),...arrayEditor(obj,'positions','Position',item=>[prop('Text before link',item,'before'),prop('Link name',item,'name'),prop('URL',item,'url')],()=>({before:'',name:'',url:''}))]),group('What Sets Me Apart',opportunities,'Edit or reorder these evergreen opportunities. No dated activity, performances or automatic fallback. Remove all opportunities to hide the section.'),group('Contact',[prop('Instagram',obj.contact,'instagram'),prop('Email (mailto:)',obj.contact,'email'),prop('LinkedIn',obj.contact,'linkedin')]),extra];
+  return [group('Currently',[prop('Heading',obj,'currentlyHeading'),...arrayEditor(obj,'positions','Position',item=>[prop('Text before link',item,'before'),prop('Link name',item,'name'),prop('URL',item,'url')],()=>({before:'',name:'',url:''}))]),group('What I Bring to a Project',opportunities,'Edit or reorder these evergreen opportunities. No dated activity, performances or automatic fallback. Remove all opportunities to hide the section.'),group('Contact',[prop('Instagram',obj.contact,'instagram'),prop('Email (mailto:)',obj.contact,'email'),prop('LinkedIn',obj.contact,'linkedin')]),extra];
  }
  return [extra];
 }
