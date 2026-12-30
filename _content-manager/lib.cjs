@@ -66,7 +66,7 @@ function validate(data){
  const now=object(data.now,'Up to Now');for(const item of array(now.positions,'Positions')){required(item.name,'Position name');checkURL(item.url,'Position link',{allowEmpty:false});}
  for(const key of ['nowItems','evergreenItems'])for(const item of array(now[key]||[],key)){required(item.title,'Homepage item title');checkURL(item.url,'Homepage item URL',{allowEmpty:false});}
  if(now.openToHeading!==undefined&&(typeof now.openToHeading!=='string'||/[<>]/.test(now.openToHeading)))throw Error('Open To heading must be plain text');
- if(now.opportunities!==undefined)for(const item of array(now.opportunities,'Opportunities')){object(item,'Opportunity');for(const key of ['title','description','cta']){required(item[key],'Opportunity '+key);if(/[<>]/.test(item[key]))throw Error('Opportunity '+key+' must be plain text');}checkURL(item.url,'Opportunity link',{allowEmpty:false});}
+ if(now.opportunities!==undefined)for(const item of array(now.opportunities,'Opportunities')){object(item,'Opportunity');for(const key of ['title','description']){required(item[key],'Opportunity '+key);if(/[<>]/.test(item[key]))throw Error('Opportunity '+key+' must be plain text');}const links=item.links===undefined?[{label:item.cta,url:item.url}]:array(item.links,'Opportunity links');for(const link of links){object(link,'Opportunity link');required(link.label,'Opportunity CTA');if(/[<>]/.test(link.label))throw Error('Opportunity CTA must be plain text');checkURL(link.url,'Opportunity link',{allowEmpty:false});}}
  for(const [k,url]of Object.entries(object(now.contact,'Contact')))checkURL(url,k,{allowEmpty:false});
  return data;
 }

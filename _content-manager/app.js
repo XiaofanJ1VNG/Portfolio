@@ -635,9 +635,16 @@ function sectionEditor(key){
   const edit=(label,item,key,opts={})=>field(label,item[key],v=>{item[key]=v;commit();},opts);
   const cards=items.map((item,index)=>{
     const remove=button('Remove',()=>{items.splice(index,1);commit();rerender();},'danger');remove.setAttribute('aria-label','Remove opportunity');
-    return reorderDrag(nested('Opportunity '+(index+1),[edit('Title',item,'title'),edit('Description',item,'description',{multiline:true,rows:3}),row(edit('CTA label',item,'cta'),edit('Link (portfolio hash or URL)',item,'url'))],[remove]),items,index,()=>{commit();rerender();});
+    const links=Array.isArray(item.links)?item.links:[{label:item.cta||'',url:item.url||''}];
+    const commitLinks=()=>{item.links=links;commit();};
+    const linkRows=links.map((link,i)=>{
+      const controls=[field('CTA label',link.label,v=>{link.label=v;commitLinks();}),field('Link (portfolio hash or URL)',link.url,v=>{link.url=v;commitLinks();})];
+      const removeLink=button('Remove link',()=>{links.splice(i,1);commitLinks();rerender();},'danger');removeLink.setAttribute('aria-label','Remove link');
+      return reorderDrag(nested('Link '+(i+1),[row(...controls)],[removeLink]),links,i,()=>{commitLinks();rerender();});
+    });
+    return reorderDrag(nested('Opportunity '+(index+1),[edit('Title',item,'title'),edit('Description',item,'description',{multiline:true,rows:6}),...linkRows,button('+ Add link',()=>{links.push({label:'',url:''});commitLinks();rerender();},'secondary')],[remove]),items,index,()=>{commit();rerender();});
   });
-  const opportunities=[field('Open To heading',open.heading,v=>put(obj,'openToHeading',v)),node('div',{class:'section-list'},cards),button('+ Add opportunity',()=>{items.push({title:'',description:'',cta:'',url:''});commit();rerender();},'secondary')];
+  const opportunities=[field('Open To heading',open.heading,v=>put(obj,'openToHeading',v)),node('div',{class:'section-list'},cards),button('+ Add opportunity',()=>{items.push({title:'',description:'',links:[{label:'',url:''}]});commit();rerender();},'secondary')];
   return [group('Currently',[prop('Heading',obj,'currentlyHeading'),...arrayEditor(obj,'positions','Position',item=>[prop('Text before link',item,'before'),prop('Link name',item,'name'),prop('URL',item,'url')],()=>({before:'',name:'',url:''}))]),group('What I’m Open To',opportunities,'Edit or reorder these evergreen opportunities. No dated activity, performances or automatic fallback. Remove all opportunities to hide the section.'),group('Contact',[prop('Instagram',obj.contact,'instagram'),prop('Email (mailto:)',obj.contact,'email'),prop('LinkedIn',obj.contact,'linkedin')]),extra];
  }
  return [extra];

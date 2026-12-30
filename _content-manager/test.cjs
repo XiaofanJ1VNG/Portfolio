@@ -35,14 +35,14 @@ test('unsafe markup, URL, media paths and unknown routes rejected; staged upload
  const saved=lib.save(dir,req,s);assert.deepEqual(saved.uploaded,[upload.path]);assert.ok(fs.existsSync(path.join(dir,upload.path)));
 });
 test('evergreen Open To defaults ignore all historical activity and explicit empty list stays empty',t=>{
- const data=makeData(),old=clone(data.now),expected=['Curatorial Partnerships','Event Production','Performance Bookings'];
- assert.equal(now.read(data.now).heading,'What I’m Open To');assert.deepEqual(now.read(data.now).items.map(i=>i.title),expected);
+ const data=makeData(),old=clone(data.now),expected=['From concept to execution'];
+ assert.equal(now.read(data.now).heading,'What I’m Open To');const defaults=now.read(data.now).items;assert.deepEqual(defaults.map(i=>i.title),expected);assert.deepEqual(defaults[0].links.map(link=>link.url),['#curation','#event','#design']);assert.match(defaults[0].description,/four years/);const authored={title:'Existing opportunity',description:'Authored text',cta:'Read',url:'#music'};assert.deepEqual(now.read({...data.now,opportunities:[authored]}).items,[authored]);defaults[0].links[0].label='Changed';assert.notEqual(now.read(data.now).items[0].links[0].label,'Changed');
  assert.deepEqual(now.read({...data.now,nowItems:[],evergreenItems:[],nowMode:'manual'}).items.map(i=>i.title),expected);
  assert.deepEqual(now.read({...data.now,opportunities:[]}).items,[]);assert.deepEqual(data.now,old);
  const dir=fixture(t),s=stage(t,dir),before=lib.readState(dir),req=request(before);
  req.data.now.openToHeading='Edited Open To';req.data.now.opportunities=now.read(req.data.now).items.slice().reverse();req.data.now.opportunities[0].description='Edited copy';
  const result=lib.save(dir,req,s);assert.equal(now.read(result.state.data.now).heading,'Edited Open To');assert.equal(now.read(result.state.data.now).items[0].description,'Edited copy');assert.deepEqual(result.state.data.now.nowItems,before.data.now.nowItems);assert.deepEqual(result.state.data.now.contact,before.data.now.contact);
- const bad=request(result.state);bad.data.now.opportunities[0].url='javascript:alert(1)';assert.throws(()=>lib.plan(dir,bad,s),/invalid link/);
+ const bad=request(result.state);bad.data.now.opportunities[0].links[0].url='javascript:alert(1)';assert.throws(()=>lib.plan(dir,bad,s),/invalid link/);
 });
 test('local HTTP entry point, preview isolation, host/origin/CSRF, and media upload',async t=>{
  const dir=fixture(t),{server}=createServer(dir,{port:0});await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));t.after(()=>new Promise(resolve=>server.close(resolve)));

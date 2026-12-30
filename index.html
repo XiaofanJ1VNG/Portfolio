@@ -269,6 +269,9 @@ body.theme-neutral{background:#FFF6F0;color:#111111}
 .life-roles .role-trigger{font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;border:0;background:none;padding:0;margin:0;display:block;text-align:left;cursor:pointer;max-width:100%}.life-roles .role-trigger:hover,.life-roles .role-trigger.active{text-decoration:underline;text-underline-offset:.13em;text-decoration-thickness:1px}.life-roles .role-trigger:focus-visible{outline:1px solid currentColor;outline-offset:4px}
 .role-offering-stack{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}.role-offering-panel{grid-area:1/1;visibility:hidden;pointer-events:none;min-width:0}.role-offering-panel.active{visibility:visible;pointer-events:auto}.role-offering-panel p{margin:0;white-space:pre-line;overflow-wrap:anywhere}.role-offering-panel ul{margin:0;padding-left:1.2em;line-height:1.45}.role-offering-panel li{padding-left:.12em;margin:0 0 .3em;overflow-wrap:anywhere}.role-offering-panel li:last-child{margin-bottom:0}
 @media(max-width:760px){.role-offering-panel ul{line-height:1.4}}
+
+.open-to-description{min-width:0}.open-to-description p+p{margin-top:1em}.open-to-links{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline}.open-to-row.integrated{grid-template-columns:minmax(145px,1fr) minmax(0,2.6fr);gap:13px 24px}.open-to-row.integrated .open-to-links{grid-column:2}.open-to-row.integrated .open-to-description p{font-size:clamp(.98rem,1.35vw,1.15rem);line-height:1.55}.open-to-row .open-to-links .open-to-link{grid-column:auto;white-space:normal}
+@media(max-width:1000px){.open-to-row:not(.integrated) .open-to-links{grid-column:2}}@media(max-width:760px){.open-to-row:not(.integrated) .open-to-links{grid-column:auto}.open-to-row.integrated{grid-template-columns:minmax(0,1fr);gap:11px}.open-to-row.integrated .open-to-links{grid-column:auto}.open-to-links{gap:10px 16px}}
 </style></head>
 <body>
   <div class="layout">
@@ -430,10 +433,17 @@ function renderOpenTo(home){
  for(const item of openTo.items){
    const row=document.createElement('article');row.className='open-to-row';
    const title=document.createElement('h3');title.textContent=item.title||'';
-   const description=document.createElement('p');description.textContent=item.description||'';
-   const link=document.createElement('a');link.className='open-to-link';link.textContent=(item.cta||'Learn more')+' ↗';
-   const address=String(item.url||'');link.href=/^(?:https?:\/\/|mailto:|#)/i.test(address)?address:'#home';if(/^https?:\/\//i.test(address)){link.target='_blank';link.rel='noopener noreferrer';}
-   row.append(title,description,link);list.append(row);
+   const description=document.createElement('div');description.className='open-to-description';
+   String(item.description||'').split(/\r?\n\s*\r?\n/).forEach(text=>{const p=document.createElement('p');p.textContent=text;description.append(p);});
+   const links=Array.isArray(item.links)?item.links:[{label:item.cta,url:item.url}];
+   const linksNode=document.createElement('div');linksNode.className='open-to-links';
+   if(Array.isArray(item.links))row.classList.add('integrated');
+   for(const itemLink of links){
+     const link=document.createElement('a');link.className='open-to-link';link.textContent=(itemLink.label||'Learn more')+' ↗';
+     const address=String(itemLink.url||'');link.href=/^(?:https?:\/\/|mailto:|#)/i.test(address)?address:'#home';if(/^https?:\/\//i.test(address)){link.target='_blank';link.rel='noopener noreferrer';}
+     linksNode.append(link);
+   }
+   row.append(title,description,linksNode);list.append(row);
  }
  section.append(list);home.append(section);
 }
