@@ -41,6 +41,8 @@ function createServer(root,{port=PORT}={}){
    }
    if(!['GET','HEAD'].includes(req.method))return reply(res,405,{error:'Method not allowed'});
    if(route==='/api/bootstrap')return reply(res,200,{...readState(root),token,maxMediaBytes:MAX_MEDIA});
+   if(route==='/role-data.js')return file(req,res,safePath(root,'content/role-data.js'),'.js',true);
+   if(route==='/now-data.js')return file(req,res,safePath(root,'content/now-data.js'),'.js',true);
    if(route==='/rich-content.js')return file(req,res,safePath(root,'content/rich-content.js'),'.js',true);
    const admin={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/styles.css':'styles.css'};
    if(admin[route])return file(req,res,safePath(root,'_content-manager/'+admin[route]),path.extname(admin[route]),true);
@@ -48,7 +50,7 @@ function createServer(root,{port=PORT}={}){
    const relative=route.slice('/preview/'.length)||'index.html';
    const key=Object.keys(FILES).find(k=>FILES[k]===relative);
    if(key&&preview)return reply(res,200,preview[key]);
-   if(!key&&!['index.html','music.html','content/now-data.js','content/rich-content.js','amy-music-preview.mp3','amy-portrait.png','amy-portrait-bw.png'].includes(relative)&&!relative.startsWith('images/'))return reply(res,404,{error:'Not a public portfolio file'});
+   if(!key&&!['index.html','music.html','content/now-data.js','content/role-data.js','content/rich-content.js','amy-music-preview.mp3','amy-portrait.png','amy-portrait-bw.png'].includes(relative)&&!relative.startsWith('images/'))return reply(res,404,{error:'Not a public portfolio file'});
    const staged=stage.files.get(relative);if(staged)return file(req,res,staged,path.extname(relative).toLowerCase());
    const filename=safePath(root,relative);if(!fs.existsSync(filename))return reply(res,404,{error:'Not found'});return file(req,res,filename,path.extname(relative).toLowerCase());
   }catch(error){if(!res.headersSent)reply(res,400,{error:error.message||'Request failed'});else res.destroy();}

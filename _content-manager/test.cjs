@@ -34,14 +34,17 @@ test('unsafe markup, URL, media paths and unknown routes rejected; staged upload
  assert.equal(lib.readState(dir).revision,before.revision);assert.equal(fs.existsSync(path.join(dir,upload.path)),false);assert.ok(s.files.has(upload.path));
  const saved=lib.save(dir,req,s);assert.deepEqual(saved.uploaded,[upload.path]);assert.ok(fs.existsSync(path.join(dir,upload.path)));
 });
-test('automatic homepage keeps initial recent entries, expires them and uses truthful fallback',()=>{
- const data=makeData(),d=new Date('2026-12-28T00:00:00Z'),projects=[...data.curation,...data.event,...data.design];
- const selected=now.select(data.now,data.music.shows,projects,d).items;assert.deepEqual(selected.slice(0,data.now.nowItems.length),data.now.nowItems);assert.ok(selected.length<=3);
- const old=now.select(data.now,data.music.shows,projects,new Date('2027-06-01T00:00:00Z'));assert.equal(old.heading,'Recent work');assert.ok(old.items.length);assert.ok(old.items.every(i=>i.date));
- const pinned=clone(data.now);pinned.nowItems[0].pinned=true;assert.equal(now.select(pinned,[],projects,new Date('2030-01-01')).items[0].url,pinned.nowItems[0].url);
- const evergreen={...data.now,nowItems:[],evergreenItems:[{title:'Selected work',url:'#curation',date:'Explore',tag:'Curation'}]};assert.deepEqual(now.select(evergreen,[],projects,new Date('2030-01-01')).items,evergreen.evergreenItems);
- const manual={...data.now,nowMode:'manual'};assert.deepEqual(now.select(manual,[],projects,new Date('2030-01-01')).items,manual.nowItems);
- assert.equal(now.day('Feb 30, 2026'),null);assert.equal(now.day('October 23–24, 2026'),Date.UTC(2026,9,24));
+test('positioning defaults preserve old descriptions, ignore activity, and keep explicit blank text',t=>{
+ const data=makeData(),old=clone(data.now),defaults=now.read(data.now);
+ assert.equal(defaults.heading,'What I Bring');assert.match(defaults.text,/I help brands and cultural organizations develop and deliver creative projects/);assert.match(defaults.text,/nine years of international design and consulting experience/);assert.match(defaults.text,/nearly five years of building UAAD in New York/);
+ assert.deepEqual(now.read({...data.now,nowItems:[],evergreenItems:[],nowMode:'manual'}),defaults);
+ const authored=[{title:'Old heading',description:'Authored paragraph',cta:'Read',url:'#music'},{title:'Another',description:'Second paragraph',cta:'Read',url:'#design'}];
+ assert.equal(now.read({...data.now,opportunities:authored}).text,'Authored paragraph\n\nSecond paragraph');
+ assert.equal(now.read({...data.now,opportunities:authored,positioningText:''}).text,'');assert.equal(now.read({...data.now,opportunities:[]}).text,'');assert.deepEqual(data.now,old);
+ const dir=fixture(t),s=stage(t,dir),before=lib.readState(dir),req=request(before);
+ req.data.now.openToHeading='Edited heading';req.data.now.positioningText='Edited description';req.data.now.opportunities=authored;
+ const result=lib.save(dir,req,s);assert.deepEqual(now.read(result.state.data.now),{heading:'Edited heading',text:'Edited description'});assert.deepEqual(result.state.data.now.opportunities,authored);assert.deepEqual(result.state.data.now.nowItems,before.data.now.nowItems);assert.deepEqual(result.state.data.now.contact,before.data.now.contact);
+ const bad=request(result.state);bad.data.now.positioningText='<b>Unsafe markup</b>';assert.throws(()=>lib.plan(dir,bad,s),/plain text/);
 });
 test('local HTTP entry point, preview isolation, host/origin/CSRF, and media upload',async t=>{
  const dir=fixture(t),{server}=createServer(dir,{port:0});await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));t.after(()=>new Promise(resolve=>server.close(resolve)));
@@ -64,7 +67,7 @@ test('local HTTP entry point, preview isolation, host/origin/CSRF, and media upl
 });
 test('public index remains the same hash-route entry with eight source JSON files',()=>{
  const html=read('index.html');assert.match(html,/function targetFromHash\(/);for(const relative of Object.values(lib.FILES))assert.ok(html.includes(path.basename(relative)),relative);
- assert.match(html,/PortfolioNow\.select\(upTo,shows,projects\)/);
+ assert.match(html,/PortfolioOpenTo\.read\(upTo\)/);assert.doesNotMatch(html,/PortfolioNow\.select/);
  for(const m of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi))if(!m[0].includes(' src='))assert.doesNotThrow(()=>new Function(m[1]));
  assert.doesNotThrow(()=>new Function(read('_content-manager/app.js')));
 });
@@ -83,7 +86,7 @@ test('legacy tags remain intact until deliberately edited; explicit empty and re
  const draft=req.data.curation.find(p=>p.slug===legacy.slug);draft.tags=[];delete draft.tag;
  const cleared=lib.save(dir,req,s);const saved=cleared.state.data.curation.find(p=>p.slug===legacy.slug);assert.deepEqual(saved.tags,[]);assert.equal(saved.tag,undefined);
  const replacement=request(cleared.state),changed=replacement.data.curation.find(p=>p.slug===legacy.slug);changed.tags=['New Tag'];const result=lib.save(dir,replacement,s);assert.deepEqual(result.state.data.curation.find(p=>p.slug===legacy.slug).tags,['New Tag']);
- const fallback=now.select({...before.data.now,nowItems:[],evergreenItems:[]},[],[{...legacy,tags:['New Tag'],tag:'Stale'}],new Date('2035-01-01'));assert.equal(fallback.items[0].tag,'New Tag');
+
  const source=read('_content-manager/app.js');assert.doesNotMatch(source,/Primary \/ legacy tag/);assert.match(source,/const tags=selectedTags\(record\)/);
 });
 
@@ -95,4 +98,14 @@ test('structured project body preserves legacy descriptions, supports inline med
  const saved=lib.save(dir,req,s),updated=saved.state.data.curation[0];assert.deepEqual(updated.body,p.body);assert.equal(updated.introduction,old);assert.ok(fs.existsSync(path.join(dir,photo.path)));assert.deepEqual(rich.legacyBlocks({...updated,body:[]}),[]);
  const invalid=request(saved.state);invalid.data.curation[0].body[2].runs[1].link='javascript:alert(1)';assert.throws(()=>lib.plan(dir,invalid,s),/invalid link/);
  const invalidMedia=request(saved.state);invalidMedia.data.curation[0].body[4].src='images/../private.png';assert.throws(()=>lib.plan(dir,invalidMedia,s),/Unsafe path/);
+});
+
+test('role offerings default by legacy title, preserve throughline, and survive rename/reorder',t=>{
+ const roles=require('../content/role-data.js'),data=makeData(),beforeHome=clone(data.home),defaults=roles.read(data.home);
+ assert.equal(defaults.length,4);assert.ok(defaults.every(item=>item.format==='prose'));assert.match(defaults[0].content,/I develop concepts, programs and experiences/);assert.equal(defaults[3].format,'prose');assert.match(defaults[3].content,/live flute/);assert.deepEqual(data.home,beforeHome);
+ const dir=fixture(t),s=stage(t,dir),before=lib.readState(dir),req=request(before);
+ const items=roles.read(req.data.home);const musician=items.pop();musician.title='Sound Artist';items.unshift(musician);
+ req.data.home.roleOfferings=items;req.data.home.roles=items.map(i=>i.title);
+ const saved=lib.save(dir,req,s);assert.equal(roles.read(saved.state.data.home)[0].id,musician.id);assert.equal(roles.read(saved.state.data.home)[0].title,'Sound Artist');assert.equal(roles.read(saved.state.data.home)[0].content,musician.content);assert.equal(saved.state.data.home.throughline,before.data.home.throughline);
+ const bad=request(saved.state);bad.data.home.roleOfferings[1].id=musician.id;assert.throws(()=>lib.plan(dir,bad,s),/IDs must be unique/);
 });
