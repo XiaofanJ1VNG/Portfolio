@@ -278,6 +278,8 @@ body.theme-neutral{background:#FFF6F0;color:#111111}
 .motion-ready .home .home-reveal{opacity:0;transform:translateY(-22px);filter:blur(5px);transition:opacity .65s ease-out,transform .7s cubic-bezier(.2,.7,.2,1),filter .65s ease-out;transition-delay:var(--reveal-delay,0ms)}.motion-ready .home .home-reveal.is-visible{opacity:1;transform:none;filter:none}
 @media(prefers-reduced-motion:reduce){.motion-ready .home .home-reveal{opacity:1;transform:none;filter:none;transition:none}}
 @media(max-width:570px){.bring-section .home-about-grid{margin-bottom:50px}.standalone-bio .bio{margin:24px 0 60px}}
+
+.role-offering-header{display:flex;align-items:baseline;justify-content:space-between;gap:14px;max-width:770px}.role-offering-header h2{flex:1}.role-rotation-toggle{font:inherit;font-size:.72rem;letter-spacing:.02em;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:inherit;white-space:nowrap}.role-rotation-toggle:focus-visible{outline:1px solid currentColor;outline-offset:4px}
 </style></head>
 <body>
   <div class="layout">
@@ -399,35 +401,50 @@ function go(view,filter){location.hash=filter?'#'+view+'/'+encodeURIComponent(fi
 let collapsedGroup=null;
 document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{const view=button.dataset.view,filter=button.dataset.filter||null;if(button.classList.contains('nav-main')){const current=targetFromHash(),active=current.project?current.project.category:current.view;collapsedGroup=active===view?(collapsedGroup===view?null:view):null}else collapsedGroup=null;go(view,filter)}));
 document.querySelector('.brand').addEventListener('click',closeMenu);
+let stopRoleRotation=null;
 function renderRoleOfferings(home){
  const list=home.querySelector('.life-roles'),stack=home.querySelector('.role-offering-stack'),heading=home.querySelector('.throughline-phase h2');
  const originalHeading=homeData.throughlineHeading||'Throughline';
  const fallback=document.createElement('div');fallback.className='role-offering-panel role-throughline';fallback.id='role-throughline';const copy=document.createElement('p');PortfolioRichContent.renderInline(copy,{html:throughline});fallback.append(copy);stack.append(fallback);
- const panels=[],buttons=[];let hovered=null,focused=null,pinned=null,touch=false,suppressFocus=false;
+ const panels=[],buttons=[],eligible=homeRoles.map((role,index)=>String(role.content||'').trim()?index:null).filter(index=>index!==null);
+ const INTERVAL=6000;let automatic=eligible[0]??null,hovered=null,focused=null,pinned=null,touchIndex=null,paused=reducedMotion.matches,timer=null;
+ const control=document.createElement('button');control.type='button';control.className='role-rotation-toggle';
+ const header=document.createElement('div');header.className='role-offering-header';heading.replaceWith(header);header.append(heading);if(eligible.length>1)header.append(control);
+ function clearTimer(){if(timer!==null){clearTimeout(timer);timer=null;}}
+ function schedule(){
+   clearTimer();
+   if(paused||hovered!==null||focused!==null||pinned!==null||eligible.length<2||document.hidden||!home.isConnected)return;
+   timer=setTimeout(()=>{timer=null;if(!home.isConnected)return;const position=eligible.indexOf(automatic);automatic=eligible[(position+1)%eligible.length];update();},INTERVAL);
+ }
  function update(){
-   const index=hovered??focused??pinned;
-   const active=index!==null&&panels[index]&&String(homeRoles[index]?.content||'').trim()?index:null;
+   const index=hovered??focused??pinned??automatic;
+   const active=index!==null&&panels[index]&&eligible.includes(index)?index:null;
    heading.textContent=active===null?originalHeading:'What I Offer';
    fallback.classList.toggle('active',active===null);fallback.setAttribute('aria-hidden',String(active!==null));
    panels.forEach((panel,i)=>{const shown=active===i;panel.classList.toggle('active',shown);panel.setAttribute('aria-hidden',String(!shown));buttons[i].setAttribute('aria-expanded',String(shown));buttons[i].classList.toggle('active',shown);});
+   const stopped=paused||pinned!==null;control.textContent=stopped?'Resume':'Pause';control.setAttribute('aria-label',stopped?'Resume role rotation':'Pause role rotation');
+   schedule();
  }
+ function select(index){if(eligible.includes(index))automatic=index;}
+ control.addEventListener('click',()=>{if(paused||pinned!==null){paused=false;pinned=null;hovered=null;focused=null;}else paused=true;update();});
  homeRoles.forEach((role,index)=>{
    const panel=document.createElement('div');panel.className='role-offering-panel';panel.id='role-offering-'+index;
-   // All offerings display as prose, including earlier saved line-separated service text.
    String(role.content||'').split(/\r?\n\s*\r?\n/).forEach(text=>{const p=document.createElement('p');p.textContent=text;panel.append(p);});
    stack.append(panel);panels.push(panel);
    const button=document.createElement('button');button.className='role-trigger';button.type='button';button.textContent=role.title;button.setAttribute('aria-controls',panel.id);button.setAttribute('aria-expanded','false');
-   button.addEventListener('pointerenter',event=>{if(event.pointerType==='touch')return;hovered=index;update();});
+   button.addEventListener('pointerenter',event=>{if(event.pointerType==='touch')return;hovered=index;select(index);update();});
    button.addEventListener('pointerleave',event=>{if(event.pointerType==='touch')return;hovered=null;update();});
-   button.addEventListener('pointerdown',event=>{touch=event.pointerType==='touch';});
-   button.addEventListener('focus',()=>{if(!touch&&!suppressFocus){focused=index;update();}suppressFocus=false;});
-   button.addEventListener('blur',()=>{focused=null;update();});
-   button.addEventListener('click',()=>{pinned=pinned===index?null:index;if(touch){focused=null;hovered=null;}update();});
-   button.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();focused=null;hovered=null;pinned=null;suppressFocus=true;update();}});
+   button.addEventListener('pointerdown',event=>{touchIndex=event.pointerType==='touch'?index:null;});
+   button.addEventListener('focus',()=>{if(touchIndex!==index){focused=index;select(index);update();}});
+   button.addEventListener('blur',()=>{focused=null;if(touchIndex===index)touchIndex=null;update();});
+   button.addEventListener('click',()=>{select(index);pinned=pinned===index?null:index;if(touchIndex===index){focused=null;hovered=null;}update();});
+   button.addEventListener('keydown',event=>{touchIndex=null;if(event.key==='Escape'){event.preventDefault();focused=null;hovered=null;pinned=null;update();}});
    list.append(button);buttons.push(button);
  });
- home.addEventListener('click',event=>{if(!event.target.closest('.role-trigger,.role-offering-stack')){pinned=null;hovered=null;focused=null;update();}});
- // The grid reserves the longest panel's height; switching content doesn't move the rest of the page.
+ home.addEventListener('click',event=>{if(!event.target.closest('.role-trigger,.role-offering-stack,.role-rotation-toggle')){pinned=null;hovered=null;focused=null;update();}});
+ const visibility=()=>{schedule();};const preference=event=>{paused=event.matches;update();};
+ document.addEventListener('visibilitychange',visibility);reducedMotion.addEventListener?.('change',preference);
+ stopRoleRotation=()=>{clearTimer();document.removeEventListener('visibilitychange',visibility);reducedMotion.removeEventListener?.('change',preference);};
  update();
 }
 function renderOpenTo(home){
@@ -446,7 +463,7 @@ function renderStandaloneBio(home){
  const copy=document.createElement('div');copy.className='bio home-reveal';copy.innerHTML=bio;
  section.append(heading,copy);home.append(section);
 }
-function render(){if(!dataReady)return;main.querySelector('audio')?.pause();main.classList.toggle('motion-ready',!reducedMotion.matches&&typeof IntersectionObserver==='function');requestAnimationFrame(revealVisibleItems);const {view,filter,project}=targetFromHash();const activeView=project?project.category:view;document.title=(project?project.title:view==='home'?homeData.name:labels[view]|| (view==='cv'?'CV':view==='writing'?'Writing / Editing':'Music'))+' — Portfolio';document.querySelectorAll('[data-view]').forEach(button=>{const selected=button.dataset.view===activeView&&(button.dataset.filter||null)===filter;button.classList.toggle('active',selected || (button.classList.contains('nav-main') && button.dataset.view===activeView));if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});document.querySelectorAll('.nav-group').forEach(group=>{const expanded=group.querySelector('.nav-main').dataset.view===activeView&&collapsedGroup!==activeView;group.classList.toggle('expanded',expanded);group.querySelector('.nav-main').setAttribute('aria-expanded',String(expanded))});
+function render(){if(!dataReady)return;stopRoleRotation?.();stopRoleRotation=null;main.querySelector('audio')?.pause();main.classList.toggle('motion-ready',!reducedMotion.matches&&typeof IntersectionObserver==='function');requestAnimationFrame(revealVisibleItems);const {view,filter,project}=targetFromHash();const activeView=project?project.category:view;document.title=(project?project.title:view==='home'?homeData.name:labels[view]|| (view==='cv'?'CV':view==='writing'?'Writing / Editing':'Music'))+' — Portfolio';document.querySelectorAll('[data-view]').forEach(button=>{const selected=button.dataset.view===activeView&&(button.dataset.filter||null)===filter;button.classList.toggle('active',selected || (button.classList.contains('nav-main') && button.dataset.view===activeView));if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});document.querySelectorAll('.nav-group').forEach(group=>{const expanded=group.querySelector('.nav-main').dataset.view===activeView&&collapsedGroup!==activeView;group.classList.toggle('expanded',expanded);group.querySelector('.nav-main').setAttribute('aria-expanded',String(expanded))});
 if(view==='home'){main.innerHTML='<section class="home"><p class="eyebrow">Home / Bio</p><h1 class="page-title">'+homeData.name+'</h1><div class="roles life-timeline" aria-label="Practice and throughline"><section class="life-phase"><h2>'+homeData.foregroundHeading+'</h2><div class="life-roles"></div></section><section class="life-phase throughline-phase"><h2>'+homeData.throughlineHeading+'</h2><div class="throughline-copy role-offering-stack"></div></section></div></section>';const home=main.querySelector('.home');renderRoleOfferings(home);renderOpenTo(home);renderStandaloneBio(home);return}
 if(project){const fields=[['Role',project.role], project.category === 'design'
     ? ['Client', project.client]
