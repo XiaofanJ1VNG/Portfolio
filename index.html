@@ -259,6 +259,11 @@ body.theme-neutral{background:#FFF6F0;color:#111111}
 .detail .project-rich-body blockquote{font-size:clamp(1.15rem,1.8vw,1.6rem);line-height:1.5;letter-spacing:-.02em;border-left:2px solid currentColor;padding-left:1em;margin:1.5em 0;white-space:pre-wrap;max-width:850px}
 .detail .project-rich-body figure{margin:2em 0;max-width:100%}.detail .project-rich-body figure img,.detail .project-rich-body figure video{display:block;max-width:100%;height:auto;object-fit:contain}.detail .project-rich-body iframe{display:block;border:0;width:min(100%,850px);aspect-ratio:16/9}
 .detail .project-rich-body figcaption{font-size:.8rem;margin-top:.6em;line-height:1.4;white-space:pre-wrap}.detail .project-rich-body a{text-decoration:underline;text-underline-offset:3px}.detail .project-rich-body ul,.detail .project-rich-body ol{margin:0 0 1.15em;padding-left:1.5em}.detail .project-rich-body li{margin:.35em 0}
+
+/* Evergreen opportunities retain the homepage's compact, separated rows in either color mode. */
+.open-to-list{margin-top:28px}.open-to-row{display:grid;grid-template-columns:minmax(140px,1fr) minmax(0,1.7fr) auto;gap:24px;align-items:baseline;border-bottom:1px solid #e6909b;padding:20px 0 22px}.open-to-row h3{font-weight:500;font-size:clamp(1.15rem,1.8vw,1.45rem);line-height:1.12;letter-spacing:-.03em;margin:0}.open-to-row p{font-size:clamp(.9rem,1.2vw,1.05rem);line-height:1.45;margin:0;overflow-wrap:anywhere}.open-to-link{font-size:.85rem;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.content .open-to-link:hover,.content .open-to-link:focus-visible{background:#a9ffa0;color:#de0c00;text-decoration:none}.theme-neutral .open-to-row{border-color:#a7a49d}.theme-neutral .content .open-to-link:hover,.theme-neutral .content .open-to-link:focus-visible{background:transparent;color:#111111!important;text-decoration:none}
+@media(max-width:1000px){.open-to-row{grid-template-columns:minmax(120px,1fr) minmax(0,1.7fr);gap:9px 18px}.open-to-link{grid-column:2;white-space:normal}}
+@media(max-width:760px){.open-to-row{grid-template-columns:minmax(0,1fr);gap:8px;padding:17px 0 20px}.open-to-link{grid-column:auto}}
 </style></head>
 <body>
   <div class="layout">
@@ -328,7 +333,7 @@ body.theme-neutral{background:#FFF6F0;color:#111111}
 // Content is maintained in dist/content/*.json. See README.md for each file's purpose.
 let projects=[], publications=[], shows=[], cvSections=[];
 let bio='', homeRoles=[], throughline='', portraitRed='', portraitNeutral='';
-let musicBio='', soundCloudUrl='', musicFile='', cvIntro='', nowItems=[];
+let musicBio='', soundCloudUrl='', musicFile='', cvIntro='', openTo={heading:'',items:[]};
 let homeData={}, upToData={}, dataReady=false;
 async function loadContent(){
   const files=['curation.json','event production.json','design.json','writing.json','music.json','cv.json','home-bio.json','up-to.json'];
@@ -352,9 +357,8 @@ async function loadContent(){
   throughline=home.throughline;
   portraitRed=home.portraitRed;
   portraitNeutral=home.portraitNeutral;
-  const selection=PortfolioNow.select(upTo,shows,projects);
-  upToData={...upTo,nowHeading:selection.heading};
-  nowItems=selection.items;
+  upToData=upTo;
+  openTo=PortfolioOpenTo.read(upTo);
   document.querySelector('.brand').textContent=home.name;
   document.querySelector('.current').innerHTML='<span class="current-label">'+upTo.currentlyHeading+'</span>'+upTo.positions.map(position=>position.before+'<a href="'+position.url+'" target="_blank" rel="noopener noreferrer">'+position.name+'</a>').join('<br>');
   document.querySelector('.sidebar-bottom .instagram').href=upTo.contact.instagram;
@@ -380,8 +384,23 @@ function go(view,filter){location.hash=filter?'#'+view+'/'+encodeURIComponent(fi
 let collapsedGroup=null;
 document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{const view=button.dataset.view,filter=button.dataset.filter||null;if(button.classList.contains('nav-main')){const current=targetFromHash(),active=current.project?current.project.category:current.view;collapsedGroup=active===view?(collapsedGroup===view?null:view):null}else collapsedGroup=null;go(view,filter)}));
 document.querySelector('.brand').addEventListener('click',closeMenu);
+function renderOpenTo(home){
+ if(!openTo.items.length)return;
+ const section=document.createElement('section');section.className='open-to-section';
+ const heading=document.createElement('h2');heading.className='section-title';heading.textContent=openTo.heading;section.append(heading);
+ const list=document.createElement('div');list.className='open-to-list';
+ for(const item of openTo.items){
+   const row=document.createElement('article');row.className='open-to-row';
+   const title=document.createElement('h3');title.textContent=item.title||'';
+   const description=document.createElement('p');description.textContent=item.description||'';
+   const link=document.createElement('a');link.className='open-to-link';link.textContent=(item.cta||'Learn more')+' ↗';
+   const address=String(item.url||'');link.href=/^(?:https?:\/\/|mailto:|#)/i.test(address)?address:'#home';if(/^https?:\/\//i.test(address)){link.target='_blank';link.rel='noopener noreferrer';}
+   row.append(title,description,link);list.append(row);
+ }
+ section.append(list);home.append(section);
+}
 function render(){if(!dataReady)return;main.querySelector('audio')?.pause();main.classList.add('motion-ready');requestAnimationFrame(revealVisibleItems);const {view,filter,project}=targetFromHash();const activeView=project?project.category:view;document.title=(project?project.title:view==='home'?homeData.name:labels[view]|| (view==='cv'?'CV':view==='writing'?'Writing / Editing':'Music'))+' — Portfolio';document.querySelectorAll('[data-view]').forEach(button=>{const selected=button.dataset.view===activeView&&(button.dataset.filter||null)===filter;button.classList.toggle('active',selected || (button.classList.contains('nav-main') && button.dataset.view===activeView));if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});document.querySelectorAll('.nav-group').forEach(group=>{const expanded=group.querySelector('.nav-main').dataset.view===activeView&&collapsedGroup!==activeView;group.classList.toggle('expanded',expanded);group.querySelector('.nav-main').setAttribute('aria-expanded',String(expanded))});
-if(view==='home'){main.innerHTML='<section class="home"><p class="eyebrow">Home / Bio</p><h1 class="page-title">'+homeData.name+'</h1><div class="roles life-timeline" aria-label="Practice and throughline"><section class="life-phase"><h2>'+homeData.foregroundHeading+'</h2><div class="life-roles">'+homeRoles.map(role=>'<span>'+role+'</span>').join('')+'</div></section><section class="life-phase throughline-phase"><h2>'+homeData.throughlineHeading+'</h2><p class="throughline-copy">'+throughline+'</p></section></div><h2 class="section-title">'+homeData.bioHeading+'</h2><div class="home-about-grid"><img class="home-portrait" src="'+(document.body.classList.contains('theme-neutral')?portraitNeutral:portraitRed)+'" alt="'+homeData.portraitAlt+'" loading="eager" decoding="async"><div class="bio">'+bio+'</div></div><section class="now-section"><h2 class="section-title">'+upToData.nowHeading+'</h2><div class="music-list now-list">'+nowItems.map(item=>'<div class="music-row"><span>'+item.date+'</span><strong><a href="'+item.url+'"'+(item.url.startsWith('http')?' target="_blank" rel="noopener noreferrer"':'')+'>'+item.title+' ↗︎</a></strong><span class="muted">'+item.tag+'</span></div>').join('')+'</div></section></section>';return}
+if(view==='home'){main.innerHTML='<section class="home"><p class="eyebrow">Home / Bio</p><h1 class="page-title">'+homeData.name+'</h1><div class="roles life-timeline" aria-label="Practice and throughline"><section class="life-phase"><h2>'+homeData.foregroundHeading+'</h2><div class="life-roles">'+homeRoles.map(role=>'<span>'+role+'</span>').join('')+'</div></section><section class="life-phase throughline-phase"><h2>'+homeData.throughlineHeading+'</h2><p class="throughline-copy">'+throughline+'</p></section></div><h2 class="section-title">'+homeData.bioHeading+'</h2><div class="home-about-grid"><img class="home-portrait" src="'+(document.body.classList.contains('theme-neutral')?portraitNeutral:portraitRed)+'" alt="'+homeData.portraitAlt+'" loading="eager" decoding="async"><div class="bio">'+bio+'</div></div></section>';renderOpenTo(main.querySelector('.home'));return}
 if(project){const fields=[['Role',project.role], project.category === 'design'
     ? ['Client', project.client]
     : ['Venue', project.venue],['Date',project.date]];

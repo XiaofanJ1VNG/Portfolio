@@ -41,6 +41,7 @@ function createServer(root,{port=PORT}={}){
    }
    if(!['GET','HEAD'].includes(req.method))return reply(res,405,{error:'Method not allowed'});
    if(route==='/api/bootstrap')return reply(res,200,{...readState(root),token,maxMediaBytes:MAX_MEDIA});
+   if(route==='/now-data.js')return file(req,res,safePath(root,'content/now-data.js'),'.js',true);
    if(route==='/rich-content.js')return file(req,res,safePath(root,'content/rich-content.js'),'.js',true);
    const admin={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/styles.css':'styles.css'};
    if(admin[route])return file(req,res,safePath(root,'_content-manager/'+admin[route]),path.extname(admin[route]),true);

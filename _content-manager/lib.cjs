@@ -65,7 +65,8 @@ function validate(data){
  const home=object(data.home,'Home');required(home.name,'Name');array(home.roles,'Roles');assetPath(home.portraitRed,'Red portrait');assetPath(home.portraitNeutral,'Neutral portrait');attr(home.portraitAlt,'Portrait alt text');
  const now=object(data.now,'Up to Now');for(const item of array(now.positions,'Positions')){required(item.name,'Position name');checkURL(item.url,'Position link',{allowEmpty:false});}
  for(const key of ['nowItems','evergreenItems'])for(const item of array(now[key]||[],key)){required(item.title,'Homepage item title');checkURL(item.url,'Homepage item URL',{allowEmpty:false});}
- if(now.nowMode!==undefined&&!['auto','manual'].includes(now.nowMode))throw Error('Homepage mode must be auto or manual');
+ if(now.openToHeading!==undefined&&(typeof now.openToHeading!=='string'||/[<>]/.test(now.openToHeading)))throw Error('Open To heading must be plain text');
+ if(now.opportunities!==undefined)for(const item of array(now.opportunities,'Opportunities')){object(item,'Opportunity');for(const key of ['title','description','cta']){required(item[key],'Opportunity '+key);if(/[<>]/.test(item[key]))throw Error('Opportunity '+key+' must be plain text');}checkURL(item.url,'Opportunity link',{allowEmpty:false});}
  for(const [k,url]of Object.entries(object(now.contact,'Contact')))checkURL(url,k,{allowEmpty:false});
  return data;
 }

@@ -34,14 +34,15 @@ test('unsafe markup, URL, media paths and unknown routes rejected; staged upload
  assert.equal(lib.readState(dir).revision,before.revision);assert.equal(fs.existsSync(path.join(dir,upload.path)),false);assert.ok(s.files.has(upload.path));
  const saved=lib.save(dir,req,s);assert.deepEqual(saved.uploaded,[upload.path]);assert.ok(fs.existsSync(path.join(dir,upload.path)));
 });
-test('automatic homepage keeps initial recent entries, expires them and uses truthful fallback',()=>{
- const data=makeData(),d=new Date('2026-12-28T00:00:00Z'),projects=[...data.curation,...data.event,...data.design];
- const selected=now.select(data.now,data.music.shows,projects,d).items;assert.deepEqual(selected.slice(0,data.now.nowItems.length),data.now.nowItems);assert.ok(selected.length<=3);
- const old=now.select(data.now,data.music.shows,projects,new Date('2027-06-01T00:00:00Z'));assert.equal(old.heading,'Recent work');assert.ok(old.items.length);assert.ok(old.items.every(i=>i.date));
- const pinned=clone(data.now);pinned.nowItems[0].pinned=true;assert.equal(now.select(pinned,[],projects,new Date('2030-01-01')).items[0].url,pinned.nowItems[0].url);
- const evergreen={...data.now,nowItems:[],evergreenItems:[{title:'Selected work',url:'#curation',date:'Explore',tag:'Curation'}]};assert.deepEqual(now.select(evergreen,[],projects,new Date('2030-01-01')).items,evergreen.evergreenItems);
- const manual={...data.now,nowMode:'manual'};assert.deepEqual(now.select(manual,[],projects,new Date('2030-01-01')).items,manual.nowItems);
- assert.equal(now.day('Feb 30, 2026'),null);assert.equal(now.day('October 23–24, 2026'),Date.UTC(2026,9,24));
+test('evergreen Open To defaults ignore all historical activity and explicit empty list stays empty',t=>{
+ const data=makeData(),old=clone(data.now),expected=['Curatorial Partnerships','Event Production','Performance Bookings'];
+ assert.equal(now.read(data.now).heading,'What I’m Open To');assert.deepEqual(now.read(data.now).items.map(i=>i.title),expected);
+ assert.deepEqual(now.read({...data.now,nowItems:[],evergreenItems:[],nowMode:'manual'}).items.map(i=>i.title),expected);
+ assert.deepEqual(now.read({...data.now,opportunities:[]}).items,[]);assert.deepEqual(data.now,old);
+ const dir=fixture(t),s=stage(t,dir),before=lib.readState(dir),req=request(before);
+ req.data.now.openToHeading='Edited Open To';req.data.now.opportunities=now.read(req.data.now).items.slice().reverse();req.data.now.opportunities[0].description='Edited copy';
+ const result=lib.save(dir,req,s);assert.equal(now.read(result.state.data.now).heading,'Edited Open To');assert.equal(now.read(result.state.data.now).items[0].description,'Edited copy');assert.deepEqual(result.state.data.now.nowItems,before.data.now.nowItems);assert.deepEqual(result.state.data.now.contact,before.data.now.contact);
+ const bad=request(result.state);bad.data.now.opportunities[0].url='javascript:alert(1)';assert.throws(()=>lib.plan(dir,bad,s),/invalid link/);
 });
 test('local HTTP entry point, preview isolation, host/origin/CSRF, and media upload',async t=>{
  const dir=fixture(t),{server}=createServer(dir,{port:0});await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));t.after(()=>new Promise(resolve=>server.close(resolve)));
@@ -64,7 +65,7 @@ test('local HTTP entry point, preview isolation, host/origin/CSRF, and media upl
 });
 test('public index remains the same hash-route entry with eight source JSON files',()=>{
  const html=read('index.html');assert.match(html,/function targetFromHash\(/);for(const relative of Object.values(lib.FILES))assert.ok(html.includes(path.basename(relative)),relative);
- assert.match(html,/PortfolioNow\.select\(upTo,shows,projects\)/);
+ assert.match(html,/PortfolioOpenTo\.read\(upTo\)/);assert.doesNotMatch(html,/PortfolioNow\.select/);
  for(const m of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi))if(!m[0].includes(' src='))assert.doesNotThrow(()=>new Function(m[1]));
  assert.doesNotThrow(()=>new Function(read('_content-manager/app.js')));
 });
@@ -83,7 +84,7 @@ test('legacy tags remain intact until deliberately edited; explicit empty and re
  const draft=req.data.curation.find(p=>p.slug===legacy.slug);draft.tags=[];delete draft.tag;
  const cleared=lib.save(dir,req,s);const saved=cleared.state.data.curation.find(p=>p.slug===legacy.slug);assert.deepEqual(saved.tags,[]);assert.equal(saved.tag,undefined);
  const replacement=request(cleared.state),changed=replacement.data.curation.find(p=>p.slug===legacy.slug);changed.tags=['New Tag'];const result=lib.save(dir,replacement,s);assert.deepEqual(result.state.data.curation.find(p=>p.slug===legacy.slug).tags,['New Tag']);
- const fallback=now.select({...before.data.now,nowItems:[],evergreenItems:[]},[],[{...legacy,tags:['New Tag'],tag:'Stale'}],new Date('2035-01-01'));assert.equal(fallback.items[0].tag,'New Tag');
+
  const source=read('_content-manager/app.js');assert.doesNotMatch(source,/Primary \/ legacy tag/);assert.match(source,/const tags=selectedTags\(record\)/);
 });
 
