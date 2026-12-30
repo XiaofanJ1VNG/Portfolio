@@ -433,7 +433,7 @@ function renderRoleOfferings(home){
    stack.append(panel);panels.push(panel);
    const button=document.createElement('button');button.className='role-trigger';button.type='button';button.textContent=role.title;button.setAttribute('aria-controls',panel.id);button.setAttribute('aria-expanded','false');
    button.addEventListener('pointerenter',event=>{if(event.pointerType==='touch')return;hovered=index;select(index);update();});
-   button.addEventListener('pointerleave',event=>{if(event.pointerType==='touch')return;hovered=null;update();});
+   button.addEventListener('pointerleave',event=>{if(event.pointerType==='touch')return;if(hovered===index)hovered=null;update();});
    button.addEventListener('pointerdown',event=>{touchIndex=event.pointerType==='touch'?index:null;});
    button.addEventListener('focus',()=>{if(touchIndex!==index){focused=index;select(index);update();}});
    button.addEventListener('blur',()=>{focused=null;if(touchIndex===index)touchIndex=null;update();});
@@ -441,6 +441,7 @@ function renderRoleOfferings(home){
    button.addEventListener('keydown',event=>{touchIndex=null;if(event.key==='Escape'){event.preventDefault();focused=null;hovered=null;pinned=null;update();}});
    list.append(button);buttons.push(button);
  });
+ list.addEventListener('pointerleave',event=>{if(event.pointerType!=='touch'&&hovered!==null){hovered=null;update();}});
  home.addEventListener('click',event=>{if(!event.target.closest('.role-trigger,.role-offering-stack,.role-rotation-toggle')){pinned=null;hovered=null;focused=null;update();}});
  const visibility=()=>{schedule();};const preference=event=>{paused=event.matches;update();};
  document.addEventListener('visibilitychange',visibility);reducedMotion.addEventListener?.('change',preference);
