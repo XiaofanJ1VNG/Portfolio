@@ -11,5 +11,7 @@ function read(home={}){
  if(Array.isArray(home.roleOfferings))return home.roleOfferings.map(item=>({...item}));
  return (Array.isArray(home.roles)?home.roles:[]).map((title,index)=>({id:'role-'+(index+1),title,...(DEFAULTS[String(title).trim().toLowerCase()]||{format:'prose',content:''})}));
 }
-return {read};
+const DEFAULT_SUMMARY='I bring nine years of international design and consulting experience and nearly five years of building UAAD in New York. With a strong network of artists and production crews, I connect brand and product objectives with cultural programming and lead projects from strategy to on-site production.';
+function summary(home={}){return typeof home.offerSummary==='string'?home.offerSummary:DEFAULT_SUMMARY;}
+return {read,summary};
 });
