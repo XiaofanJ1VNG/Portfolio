@@ -279,7 +279,7 @@ body.theme-neutral{background:#FFF6F0;color:#111111}
 @media(prefers-reduced-motion:reduce){.motion-ready .home .home-reveal{opacity:1;transform:none;filter:none;transition:none}}
 @media(max-width:570px){.bring-section .home-about-grid{margin-bottom:50px}.standalone-bio .bio{margin:24px 0 60px}}
 
-.role-offering-header{display:flex;align-items:baseline;justify-content:space-between;gap:14px;max-width:770px}.role-offering-header h2{flex:1}.role-rotation-toggle{font:inherit;font-size:.72rem;letter-spacing:.02em;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:inherit;white-space:nowrap}.role-rotation-toggle:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+
 </style></head>
 <body>
   <div class="layout">
@@ -407,9 +407,7 @@ function renderRoleOfferings(home){
  const originalHeading=homeData.throughlineHeading||'Throughline';
  const fallback=document.createElement('div');fallback.className='role-offering-panel role-throughline';fallback.id='role-throughline';const copy=document.createElement('p');PortfolioRichContent.renderInline(copy,{html:throughline});fallback.append(copy);stack.append(fallback);
  const panels=[],buttons=[],eligible=homeRoles.map((role,index)=>String(role.content||'').trim()?index:null).filter(index=>index!==null);
- const INTERVAL=6000;let automatic=eligible[0]??null,hovered=null,focused=null,pinned=null,touchIndex=null,paused=reducedMotion.matches,timer=null;
- const control=document.createElement('button');control.type='button';control.className='role-rotation-toggle';
- const header=document.createElement('div');header.className='role-offering-header';heading.replaceWith(header);header.append(heading);if(eligible.length>1)header.append(control);
+ const INTERVAL=2400;let automatic=eligible[0]??null,hovered=null,focused=null,pinned=null,touchIndex=null,paused=reducedMotion.matches,timer=null;
  function clearTimer(){if(timer!==null){clearTimeout(timer);timer=null;}}
  function schedule(){
    clearTimer();
@@ -422,11 +420,9 @@ function renderRoleOfferings(home){
    heading.textContent=active===null?originalHeading:'What I Offer';
    fallback.classList.toggle('active',active===null);fallback.setAttribute('aria-hidden',String(active!==null));
    panels.forEach((panel,i)=>{const shown=active===i;panel.classList.toggle('active',shown);panel.setAttribute('aria-hidden',String(!shown));buttons[i].setAttribute('aria-expanded',String(shown));buttons[i].classList.toggle('active',shown);});
-   const stopped=paused||pinned!==null;control.textContent=stopped?'Resume':'Pause';control.setAttribute('aria-label',stopped?'Resume role rotation':'Pause role rotation');
    schedule();
  }
  function select(index){if(eligible.includes(index))automatic=index;}
- control.addEventListener('click',()=>{if(paused||pinned!==null){paused=false;pinned=null;hovered=null;focused=null;}else paused=true;update();});
  homeRoles.forEach((role,index)=>{
    const panel=document.createElement('div');panel.className='role-offering-panel';panel.id='role-offering-'+index;
    String(role.content||'').split(/\r?\n\s*\r?\n/).forEach(text=>{const p=document.createElement('p');p.textContent=text;panel.append(p);});
@@ -442,7 +438,7 @@ function renderRoleOfferings(home){
    list.append(button);buttons.push(button);
  });
  list.addEventListener('pointerleave',event=>{if(event.pointerType!=='touch'&&hovered!==null){hovered=null;update();}});
- home.addEventListener('click',event=>{if(!event.target.closest('.role-trigger,.role-offering-stack,.role-rotation-toggle')){pinned=null;hovered=null;focused=null;update();}});
+ home.addEventListener('click',event=>{if(!event.target.closest('.role-trigger,.role-offering-stack')){pinned=null;hovered=null;focused=null;update();}});
  const visibility=()=>{schedule();};const preference=event=>{paused=event.matches;update();};
  document.addEventListener('visibilitychange',visibility);reducedMotion.addEventListener?.('change',preference);
  stopRoleRotation=()=>{clearTimer();document.removeEventListener('visibilitychange',visibility);reducedMotion.removeEventListener?.('change',preference);};
