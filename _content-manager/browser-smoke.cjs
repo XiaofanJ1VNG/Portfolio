@@ -25,6 +25,46 @@ const {createFixture,VIDEO}=require('./test-fixture.cjs');
  await openPreview.mouse.move(10,10);await fallback.waitFor();assert.equal(await activeRole.count(),0);
  await openPreview.getByRole('button',{name:'Curator',exact:true}).click();await openPreview.mouse.move(10,10);await fallback.waitFor();assert.equal(await activeRole.count(),0);
  await openPreview.getByRole('button',{name:'Event Producer',exact:true}).focus();await openPreview.locator('.role-offering-panel.active').getByText(/I develop concepts, programs and experiences, scout venues/).waitFor();await openPreview.keyboard.press('Escape');await fallback.waitFor();
+ // Wide desktops should use the full viewport; retain the existing compact layout.
+ const responsive=await browser.newPage({reducedMotion:'reduce'});
+ for(const width of [320,390,768,1024,1440,1920,2560,3440]){
+  await responsive.setViewportSize({width,height:900});
+  for(const route of ['home','project/fixture-rich-project','curation','writing','music','cv']){
+   await responsive.goto(base+'/preview/index.html#'+route);
+   await responsive.locator('main .page-title').waitFor();
+   if(route==='home'){
+    const title=await responsive.locator('.home .page-title').evaluate(el=>{
+     const previous=el.textContent;el.textContent='Amy Xiaofan Jiang';
+     const range=document.createRange();range.selectNodeContents(el);
+     const boxes=Array.from(range.getClientRects());const bounds=el.getBoundingClientRect();
+     const result={lines:boxes.length,textWidth:boxes[0]?.width??0,width:bounds.width};
+     el.textContent=previous;return result;
+    });
+    assert.equal(title.lines,1,`Homepage name wrapped at ${width}px`);
+    assert.ok(title.textWidth<=title.width+1,`Homepage name overflows at ${width}px: ${JSON.stringify(title)}`);
+   }
+   const layout=await responsive.locator('.layout').boundingBox(),sidebar=await responsive.locator('.sidebar').boundingBox(),content=await responsive.locator('.content').boundingBox();
+   assert.ok(Math.abs(layout.x)<1&&Math.abs(layout.width-width)<1,`Layout does not fill ${width}px on ${route}: ${JSON.stringify(layout)}`);
+   assert.ok(Math.abs(content.x+content.width-width)<1,`Content does not reach right edge at ${width}px on ${route}`);
+   if(width>1050)assert.ok(Math.abs(sidebar.width-300)<1&&Math.abs(sidebar.x)<1,`Sidebar shifted at ${width}px on ${route}`);
+   if(route==='curation'&&width>760){
+    await responsive.locator('.project-title').first().hover();
+    const image=responsive.locator('.preview.visible img');await image.waitFor();
+    const box=await image.boundingBox();
+    if(width<=1850){
+     const grid=await responsive.locator('.work-grid').boundingBox();
+     const originalWidth=width<=1050?grid.width*0.30:Math.max(240,grid.width*0.32);
+     assert.ok(Math.abs(box.width-originalWidth)<1,`Laptop preview width differs from original at ${width}px: ${box.width} vs ${originalWidth}`);
+     assert.ok(Math.abs(box.height-Math.min(900*0.58,560))<1,`Laptop preview height differs from original at ${width}px: ${box.height}`);
+    }else{
+     assert.ok(Math.abs(box.width/box.height-2/3)<0.01,`Ultrawide project preview ratio changed at ${width}px: ${JSON.stringify(box)}`);
+     assert.ok(box.height<=Math.min(900*0.72,648)+1,`Project preview exceeds viewport height allowance at ${width}px`);
+     assert.ok(box.width>=380,`Wide-screen preview remains too small at ${width}px: ${box.width}`);
+    }
+   }
+  }
+ }
+ await responsive.close();
  const idle=await browser.newPage({viewport:{width:1450,height:900}});await idle.clock.install();await idle.goto(base+'/preview/index.html#home');await idle.locator('.role-throughline.active').waitFor();await idle.clock.runFor(15000);assert.equal(await idle.locator('.role-trigger.active').count(),0);assert.equal(await idle.locator('.role-throughline.active').count(),1);await idle.close();
  const touch=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});await touch.goto(base+'/preview/index.html#home');await touch.locator('.role-throughline.active').waitFor();assert.equal(await touch.locator('.throughline-phase h2').textContent(),'What I Offer (Tap each row for details)');await touch.getByRole('button',{name:'Musician',exact:true}).tap();await touch.locator('.role-offering-panel.active').getByText(/I explore how sound can alter the way we experience physical space/).waitFor();await touch.getByRole('button',{name:'Musician',exact:true}).tap();await touch.locator('.role-throughline.active').waitFor();await touch.close();
  await openPreview.setViewportSize({width:390,height:844});const mobilePortrait=await bio.locator('.home-portrait').boundingBox(),mobileCopy=await bio.locator('.bio').boundingBox();assert.ok(mobileCopy.x+mobileCopy.width<=390);assert.ok(mobileCopy.y>=mobilePortrait.y+mobilePortrait.height-25);
