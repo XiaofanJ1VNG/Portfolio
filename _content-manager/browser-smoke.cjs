@@ -25,6 +25,20 @@ const {createFixture,VIDEO}=require('./test-fixture.cjs');
  await openPreview.mouse.move(10,10);await fallback.waitFor();assert.equal(await activeRole.count(),0);
  await openPreview.getByRole('button',{name:'Curator',exact:true}).click();await openPreview.mouse.move(10,10);await fallback.waitFor();assert.equal(await activeRole.count(),0);
  await openPreview.getByRole('button',{name:'Event Producer',exact:true}).focus();await openPreview.locator('.role-offering-panel.active').getByText(/I develop concepts, programs and experiences, scout venues/).waitFor();await openPreview.keyboard.press('Escape');await fallback.waitFor();
+ // Wide desktops should use the full viewport; retain the existing compact layout.
+ const responsive=await browser.newPage({reducedMotion:'reduce'});
+ for(const width of [390,1440,1920,2560,3440]){
+  await responsive.setViewportSize({width,height:900});
+  for(const route of ['home','project/fixture-rich-project','curation','writing','music','cv']){
+   await responsive.goto(base+'/preview/index.html#'+route);
+   await responsive.locator('main .page-title').waitFor();
+   const layout=await responsive.locator('.layout').boundingBox(),sidebar=await responsive.locator('.sidebar').boundingBox(),content=await responsive.locator('.content').boundingBox();
+   assert.ok(Math.abs(layout.x)<1&&Math.abs(layout.width-width)<1,`Layout does not fill ${width}px on ${route}: ${JSON.stringify(layout)}`);
+   assert.ok(Math.abs(content.x+content.width-width)<1,`Content does not reach right edge at ${width}px on ${route}`);
+   if(width>1050)assert.ok(Math.abs(sidebar.width-300)<1&&Math.abs(sidebar.x)<1,`Sidebar shifted at ${width}px on ${route}`);
+  }
+ }
+ await responsive.close();
  const idle=await browser.newPage({viewport:{width:1450,height:900}});await idle.clock.install();await idle.goto(base+'/preview/index.html#home');await idle.locator('.role-throughline.active').waitFor();await idle.clock.runFor(15000);assert.equal(await idle.locator('.role-trigger.active').count(),0);assert.equal(await idle.locator('.role-throughline.active').count(),1);await idle.close();
  const touch=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});await touch.goto(base+'/preview/index.html#home');await touch.locator('.role-throughline.active').waitFor();assert.equal(await touch.locator('.throughline-phase h2').textContent(),'What I Offer (Tap each row for details)');await touch.getByRole('button',{name:'Musician',exact:true}).tap();await touch.locator('.role-offering-panel.active').getByText(/I explore how sound can alter the way we experience physical space/).waitFor();await touch.getByRole('button',{name:'Musician',exact:true}).tap();await touch.locator('.role-throughline.active').waitFor();await touch.close();
  await openPreview.setViewportSize({width:390,height:844});const mobilePortrait=await bio.locator('.home-portrait').boundingBox(),mobileCopy=await bio.locator('.bio').boundingBox();assert.ok(mobileCopy.x+mobileCopy.width<=390);assert.ok(mobileCopy.y>=mobilePortrait.y+mobilePortrait.height-25);
