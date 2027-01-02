@@ -274,10 +274,12 @@ body.theme-neutral{background:#FFF6F0;color:#111111}
 @media(max-width:1000px){.open-to-row:not(.integrated) .open-to-links{grid-column:2}}@media(max-width:760px){.open-to-row:not(.integrated) .open-to-links{grid-column:auto}.open-to-row.integrated{grid-template-columns:minmax(0,1fr);gap:11px}.open-to-row.integrated .open-to-links{grid-column:auto}.open-to-links{gap:10px 16px}}
 
 /* The portrait and first-person positioning share the original Bio grid; standalone Bio is plain text. */
-.bring-section .home-about-grid{margin-bottom:65px}.bring-section .bring-copy{white-space:pre-line;user-select:text}.standalone-bio .bio{margin:30px 0 90px;max-width:850px;user-select:text}.standalone-bio .bio p:last-child,.bring-copy p:last-child{margin-bottom:0}
+.home-bio-section .bio{user-select:text}.home-bio-section .bio p:last-child{margin-bottom:0}
 .motion-ready .home .home-reveal{opacity:0;transform:translateY(-22px);filter:blur(5px);transition:opacity .65s ease-out,transform .7s cubic-bezier(.2,.7,.2,1),filter .65s ease-out;transition-delay:var(--reveal-delay,0ms)}.motion-ready .home .home-reveal.is-visible{opacity:1;transform:none;filter:none}
 @media(prefers-reduced-motion:reduce){.motion-ready .home .home-reveal{opacity:1;transform:none;filter:none;transition:none}}
-@media(max-width:570px){.bring-section .home-about-grid{margin-bottom:50px}.standalone-bio .bio{margin:24px 0 60px}}
+
+
+
 </style></head>
 <body>
   <div class="layout">
@@ -341,14 +343,13 @@ body.theme-neutral{background:#FFF6F0;color:#111111}
   <img alt="">
   <p class="lightbox-credit" hidden></p>
 </dialog>
-<script src="content/now-data.js"></script>
 <script src="content/role-data.js"></script>
 <script src="content/rich-content.js"></script>
 <script>
 // Content is maintained in dist/content/*.json. See README.md for each file's purpose.
 let projects=[], publications=[], shows=[], cvSections=[];
 let bio='', homeRoles=[], throughline='', portraitRed='', portraitNeutral='';
-let musicBio='', soundCloudUrl='', musicFile='', cvIntro='', openTo={heading:'',text:''};
+let musicBio='', soundCloudUrl='', musicFile='', cvIntro='';
 let homeData={}, upToData={}, dataReady=false;
 async function loadContent(){
   const files=['curation.json','event production.json','design.json','writing.json','music.json','cv.json','home-bio.json','up-to.json'];
@@ -373,7 +374,6 @@ async function loadContent(){
   portraitRed=home.portraitRed;
   portraitNeutral=home.portraitNeutral;
   upToData=upTo;
-  openTo=PortfolioOpenTo.read(upTo);
   document.querySelector('.brand').textContent=home.name;
   document.querySelector('.current').innerHTML='<span class="current-label">'+upTo.currentlyHeading+'</span>'+upTo.positions.map(position=>position.before+'<a href="'+position.url+'" target="_blank" rel="noopener noreferrer">'+position.name+'</a>').join('<br>');
   document.querySelector('.sidebar-bottom .instagram').href=upTo.contact.instagram;
@@ -401,53 +401,45 @@ document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener
 document.querySelector('.brand').addEventListener('click',closeMenu);
 function renderRoleOfferings(home){
  const list=home.querySelector('.life-roles'),stack=home.querySelector('.role-offering-stack'),heading=home.querySelector('.throughline-phase h2');
- const originalHeading=homeData.throughlineHeading||'Throughline';
- const fallback=document.createElement('div');fallback.className='role-offering-panel role-throughline';fallback.id='role-throughline';const copy=document.createElement('p');PortfolioRichContent.renderInline(copy,{html:throughline});fallback.append(copy);stack.append(fallback);
- const panels=[],buttons=[];let hovered=null,focused=null,pinned=null,touch=false,suppressFocus=false;
+ heading.textContent=matchMedia('(hover: none)').matches?'What I Offer (Tap each row for details)':'What I Offer (Hover over each row for details)';
+ const fallback=document.createElement('div');fallback.className='role-offering-panel role-throughline';fallback.id='role-throughline';
+ PortfolioRoles.summary(homeData).split(/\r?\n\s*\r?\n/).forEach(text=>{const p=document.createElement('p');p.textContent=text;fallback.append(p);});stack.append(fallback);
+ const panels=[],buttons=[],eligible=homeRoles.map((role,index)=>String(role.content||'').trim()?index:null).filter(index=>index!==null);
+ let hovered=null,focused=null,pinned=null,touchIndex=null,pointerIndex=null;
  function update(){
    const index=hovered??focused??pinned;
-   const active=index!==null&&panels[index]&&String(homeRoles[index]?.content||'').trim()?index:null;
-   heading.textContent=active===null?originalHeading:'What I Offer';
+   const active=index!==null&&panels[index]&&eligible.includes(index)?index:null;
    fallback.classList.toggle('active',active===null);fallback.setAttribute('aria-hidden',String(active!==null));
    panels.forEach((panel,i)=>{const shown=active===i;panel.classList.toggle('active',shown);panel.setAttribute('aria-hidden',String(!shown));buttons[i].setAttribute('aria-expanded',String(shown));buttons[i].classList.toggle('active',shown);});
  }
  homeRoles.forEach((role,index)=>{
    const panel=document.createElement('div');panel.className='role-offering-panel';panel.id='role-offering-'+index;
-   // All offerings display as prose, including earlier saved line-separated service text.
    String(role.content||'').split(/\r?\n\s*\r?\n/).forEach(text=>{const p=document.createElement('p');p.textContent=text;panel.append(p);});
    stack.append(panel);panels.push(panel);
    const button=document.createElement('button');button.className='role-trigger';button.type='button';button.textContent=role.title;button.setAttribute('aria-controls',panel.id);button.setAttribute('aria-expanded','false');
    button.addEventListener('pointerenter',event=>{if(event.pointerType==='touch')return;hovered=index;update();});
-   button.addEventListener('pointerleave',event=>{if(event.pointerType==='touch')return;hovered=null;update();});
-   button.addEventListener('pointerdown',event=>{touch=event.pointerType==='touch';});
-   button.addEventListener('focus',()=>{if(!touch&&!suppressFocus){focused=index;update();}suppressFocus=false;});
-   button.addEventListener('blur',()=>{focused=null;update();});
-   button.addEventListener('click',()=>{pinned=pinned===index?null:index;if(touch){focused=null;hovered=null;}update();});
-   button.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();focused=null;hovered=null;pinned=null;suppressFocus=true;update();}});
+   button.addEventListener('pointerleave',event=>{if(event.pointerType==='touch')return;if(hovered===index)hovered=null;update();});
+   button.addEventListener('pointerdown',event=>{touchIndex=event.pointerType==='touch'?index:null;pointerIndex=index;focused=null;});
+   button.addEventListener('focus',()=>{if(pointerIndex!==index){focused=index;update();}});
+   button.addEventListener('blur',()=>{focused=null;if(touchIndex===index)touchIndex=null;update();});
+   button.addEventListener('click',()=>{if(touchIndex===index){pinned=pinned===index?null:index;focused=null;hovered=null;}pointerIndex=null;update();});
+   button.addEventListener('keydown',event=>{touchIndex=null;pointerIndex=null;if(event.key==='Escape'){event.preventDefault();focused=null;hovered=null;pinned=null;update();}});
    list.append(button);buttons.push(button);
  });
+ list.addEventListener('pointerleave',event=>{if(event.pointerType!=='touch'&&hovered!==null){hovered=null;update();}});
  home.addEventListener('click',event=>{if(!event.target.closest('.role-trigger,.role-offering-stack')){pinned=null;hovered=null;focused=null;update();}});
- // The grid reserves the longest panel's height; switching content doesn't move the rest of the page.
  update();
 }
-function renderOpenTo(home){
- if(!openTo.text.trim())return;
- const section=document.createElement('section');section.className='bring-section';
- const heading=document.createElement('h2');heading.className='section-title';heading.textContent=openTo.heading;section.append(heading);
+function renderBio(home){
+ const section=document.createElement('section');section.className='home-bio-section';
+ const heading=document.createElement('h2');heading.className='section-title';heading.textContent=homeData.bioHeading;
  const grid=document.createElement('div');grid.className='home-about-grid';
  const portrait=document.createElement('img');portrait.className='home-portrait home-reveal';portrait.src=document.body.classList.contains('theme-neutral')?portraitNeutral:portraitRed;portrait.alt=homeData.portraitAlt||'';portrait.loading='eager';portrait.decoding='async';
- const copy=document.createElement('div');copy.className='bio bring-copy home-reveal';
- openTo.text.split(/\r?\n\s*\r?\n/).forEach(text=>{const p=document.createElement('p');p.textContent=text;copy.append(p);});
- grid.append(portrait,copy);section.append(grid);home.append(section);
-}
-function renderStandaloneBio(home){
- const section=document.createElement('section');section.className='standalone-bio';
- const heading=document.createElement('h2');heading.className='section-title';heading.textContent=homeData.bioHeading;
  const copy=document.createElement('div');copy.className='bio home-reveal';copy.innerHTML=bio;
- section.append(heading,copy);home.append(section);
+ grid.append(portrait,copy);section.append(heading,grid);home.append(section);
 }
 function render(){if(!dataReady)return;main.querySelector('audio')?.pause();main.classList.toggle('motion-ready',!reducedMotion.matches&&typeof IntersectionObserver==='function');requestAnimationFrame(revealVisibleItems);const {view,filter,project}=targetFromHash();const activeView=project?project.category:view;document.title=(project?project.title:view==='home'?homeData.name:labels[view]|| (view==='cv'?'CV':view==='writing'?'Writing / Editing':'Music'))+' — Portfolio';document.querySelectorAll('[data-view]').forEach(button=>{const selected=button.dataset.view===activeView&&(button.dataset.filter||null)===filter;button.classList.toggle('active',selected || (button.classList.contains('nav-main') && button.dataset.view===activeView));if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});document.querySelectorAll('.nav-group').forEach(group=>{const expanded=group.querySelector('.nav-main').dataset.view===activeView&&collapsedGroup!==activeView;group.classList.toggle('expanded',expanded);group.querySelector('.nav-main').setAttribute('aria-expanded',String(expanded))});
-if(view==='home'){main.innerHTML='<section class="home"><p class="eyebrow">Home / Bio</p><h1 class="page-title">'+homeData.name+'</h1><div class="roles life-timeline" aria-label="Practice and throughline"><section class="life-phase"><h2>'+homeData.foregroundHeading+'</h2><div class="life-roles"></div></section><section class="life-phase throughline-phase"><h2>'+homeData.throughlineHeading+'</h2><div class="throughline-copy role-offering-stack"></div></section></div></section>';const home=main.querySelector('.home');renderRoleOfferings(home);renderOpenTo(home);renderStandaloneBio(home);return}
+if(view==='home'){main.innerHTML='<section class="home"><p class="eyebrow">Home / Bio</p><h1 class="page-title">'+homeData.name+'</h1><div class="roles life-timeline" aria-label="Practice and throughline"><section class="life-phase"><h2>'+homeData.foregroundHeading+'</h2><div class="life-roles"></div></section><section class="life-phase throughline-phase"><h2>'+homeData.throughlineHeading+'</h2><div class="throughline-copy role-offering-stack"></div></section></div></section>';const home=main.querySelector('.home');renderRoleOfferings(home);renderBio(home);return}
 if(project){const fields=[['Role',project.role], project.category === 'design'
     ? ['Client', project.client]
     : ['Venue', project.venue],['Date',project.date]];

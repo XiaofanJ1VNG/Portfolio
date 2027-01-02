@@ -67,7 +67,7 @@ test('local HTTP entry point, preview isolation, host/origin/CSRF, and media upl
 });
 test('public index remains the same hash-route entry with eight source JSON files',()=>{
  const html=read('index.html');assert.match(html,/function targetFromHash\(/);for(const relative of Object.values(lib.FILES))assert.ok(html.includes(path.basename(relative)),relative);
- assert.match(html,/PortfolioOpenTo\.read\(upTo\)/);assert.doesNotMatch(html,/PortfolioNow\.select/);
+ assert.match(html,/PortfolioRoles\.summary\(homeData\)/);assert.doesNotMatch(html,/function renderOpenTo/);assert.doesNotMatch(html,/PortfolioNow\.select/);
  for(const m of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi))if(!m[0].includes(' src='))assert.doesNotThrow(()=>new Function(m[1]));
  assert.doesNotThrow(()=>new Function(read('_content-manager/app.js')));
 });
@@ -109,3 +109,5 @@ test('role offerings default by legacy title, preserve throughline, and survive 
  const saved=lib.save(dir,req,s);assert.equal(roles.read(saved.state.data.home)[0].id,musician.id);assert.equal(roles.read(saved.state.data.home)[0].title,'Sound Artist');assert.equal(roles.read(saved.state.data.home)[0].content,musician.content);assert.equal(saved.state.data.home.throughline,before.data.home.throughline);
  const bad=request(saved.state);bad.data.home.roleOfferings[1].id=musician.id;assert.throws(()=>lib.plan(dir,bad,s),/IDs must be unique/);
 });
+
+test('default offering is editable, retains legacy authored copy and rejects markup',t=>{const roles=require('../content/role-data.js');const dir=fixture(t),s=stage(t,dir),before=lib.readState(dir),req=request(before);assert.match(roles.summary(req.data.home),/I bring nine years/);req.data.home.offerSummary='Edited default offering';const saved=lib.save(dir,req,s);assert.equal(roles.summary(saved.state.data.home),'Edited default offering');assert.equal(saved.state.data.home.throughline,before.data.home.throughline);assert.deepEqual(saved.state.data.now,before.data.now);const bad=request(saved.state);bad.data.home.offerSummary='<b>Markup</b>';assert.throws(()=>lib.plan(dir,bad,s),/plain text/);assert.equal(roles.summary({offerSummary:''}),'');});
