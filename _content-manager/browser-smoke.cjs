@@ -36,6 +36,13 @@ const {createFixture,VIDEO}=require('./test-fixture.cjs');
    assert.ok(Math.abs(layout.x)<1&&Math.abs(layout.width-width)<1,`Layout does not fill ${width}px on ${route}: ${JSON.stringify(layout)}`);
    assert.ok(Math.abs(content.x+content.width-width)<1,`Content does not reach right edge at ${width}px on ${route}`);
    if(width>1050)assert.ok(Math.abs(sidebar.width-300)<1&&Math.abs(sidebar.x)<1,`Sidebar shifted at ${width}px on ${route}`);
+   if(route==='curation'&&width>760){
+    await responsive.locator('.project-title').first().hover();
+    const image=responsive.locator('.preview.visible img');await image.waitFor();
+    const box=await image.boundingBox();
+    assert.ok(Math.abs(box.width/box.height-0.6)<0.01,`Project preview ratio changed at ${width}px: ${JSON.stringify(box)}`);
+    assert.ok(box.height<=Math.min(900*0.58,560)+1,`Project preview exceeds viewport height allowance at ${width}px`);
+   }
   }
  }
  await responsive.close();
