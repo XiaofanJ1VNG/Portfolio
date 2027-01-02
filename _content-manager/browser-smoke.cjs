@@ -41,7 +41,8 @@ const {createFixture,VIDEO}=require('./test-fixture.cjs');
     const image=responsive.locator('.preview.visible img');await image.waitFor();
     const box=await image.boundingBox();
     assert.ok(Math.abs(box.width/box.height-0.6)<0.01,`Project preview ratio changed at ${width}px: ${JSON.stringify(box)}`);
-    assert.ok(box.height<=Math.min(900*0.58,560)+1,`Project preview exceeds viewport height allowance at ${width}px`);
+    assert.ok(box.height<=Math.min(900*0.72,720)+1,`Project preview exceeds viewport height allowance at ${width}px`);
+    if(width>=1920)assert.ok(box.width>=380,`Wide-screen preview remains too small at ${width}px: ${box.width}`);
    }
   }
  }
