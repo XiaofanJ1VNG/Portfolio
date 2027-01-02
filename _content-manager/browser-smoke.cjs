@@ -27,11 +27,22 @@ const {createFixture,VIDEO}=require('./test-fixture.cjs');
  await openPreview.getByRole('button',{name:'Event Producer',exact:true}).focus();await openPreview.locator('.role-offering-panel.active').getByText(/I develop concepts, programs and experiences, scout venues/).waitFor();await openPreview.keyboard.press('Escape');await fallback.waitFor();
  // Wide desktops should use the full viewport; retain the existing compact layout.
  const responsive=await browser.newPage({reducedMotion:'reduce'});
- for(const width of [390,1440,1920,2560,3440]){
+ for(const width of [320,390,768,1024,1440,1920,2560,3440]){
   await responsive.setViewportSize({width,height:900});
   for(const route of ['home','project/fixture-rich-project','curation','writing','music','cv']){
    await responsive.goto(base+'/preview/index.html#'+route);
    await responsive.locator('main .page-title').waitFor();
+   if(route==='home'){
+    const title=await responsive.locator('.home .page-title').evaluate(el=>{
+     const previous=el.textContent;el.textContent='Amy Xiaofan Jiang';
+     const range=document.createRange();range.selectNodeContents(el);
+     const boxes=Array.from(range.getClientRects());const bounds=el.getBoundingClientRect();
+     const result={lines:boxes.length,textWidth:boxes[0]?.width??0,width:bounds.width};
+     el.textContent=previous;return result;
+    });
+    assert.equal(title.lines,1,`Homepage name wrapped at ${width}px`);
+    assert.ok(title.textWidth<=title.width+1,`Homepage name overflows at ${width}px: ${JSON.stringify(title)}`);
+   }
    const layout=await responsive.locator('.layout').boundingBox(),sidebar=await responsive.locator('.sidebar').boundingBox(),content=await responsive.locator('.content').boundingBox();
    assert.ok(Math.abs(layout.x)<1&&Math.abs(layout.width-width)<1,`Layout does not fill ${width}px on ${route}: ${JSON.stringify(layout)}`);
    assert.ok(Math.abs(content.x+content.width-width)<1,`Content does not reach right edge at ${width}px on ${route}`);
